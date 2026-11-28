@@ -1,0 +1,12 @@
+.git
+.vercel
+.env*
+**/.env*
+**/node_modules
+**/dist
+**/target
+**/test-results
+**/playwright-report
+backend/shapefiles
+backend/docs
+*.log

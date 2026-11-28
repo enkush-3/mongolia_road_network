@@ -106,3 +106,5 @@ backend/data/*.bin.gz
 backend/scripts/__pycache__/
 frontend/playwright-report/
 frontend/test-results/
+.vercel
+.env*
