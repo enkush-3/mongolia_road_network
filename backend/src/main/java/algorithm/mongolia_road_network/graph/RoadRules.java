@@ -97,9 +97,14 @@ public final class RoadRules {
     if (id <= 20) mask |= CAR;
     if (id >= 2 && !c.equals("pedestrian") && !c.equals("footway") && !c.equals("steps"))
       mask |= BIKE;
-    if (id >= 2) mask |= WALK;
+    if (pedestrianClass(id)) mask |= WALK;
     if (id <= 13) mask |= TRANSIT;
     return mask;
+  }
+
+  /** Only explicitly mapped pedestrian ways; never infer a sidewalk from a road centerline. */
+  public static boolean pedestrianClass(int id) {
+    return id >= 21 && id <= 24; // pedestrian, footway, path, steps
   }
 
   public static boolean ignoresOneway(int id) {

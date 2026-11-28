@@ -50,10 +50,10 @@ class WorkspaceAndRulesTest {
         RoadRules.CAR | RoadRules.TRANSIT, RoadRules.modeMask(RoadRules.classId("motorway")));
     assertEquals(RoadRules.WALK, RoadRules.modeMask(RoadRules.classId("steps")));
     assertEquals(
-        RoadRules.BIKE | RoadRules.WALK, RoadRules.modeMask(RoadRules.classId("cycleway")));
-    assertEquals(RoadRules.ALL, RoadRules.modeMask(RoadRules.classId("residential")));
+        RoadRules.BIKE, RoadRules.modeMask(RoadRules.classId("cycleway")));
+    assertEquals(RoadRules.CAR | RoadRules.BIKE | RoadRules.TRANSIT, RoadRules.modeMask(RoadRules.classId("residential")));
     assertEquals(
-        RoadRules.CAR | RoadRules.BIKE | RoadRules.WALK,
+        RoadRules.CAR | RoadRules.BIKE,
         RoadRules.modeMask(RoadRules.classId("track")));
     assertTrue(RoadRules.ignoresOneway(RoadRules.classId("living_street")));
   }

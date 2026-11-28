@@ -1,0 +1,33 @@
+{
+  "nodes": 184546,
+  "edges": 487851,
+  "walking_edges": 83122,
+  "non_walking_edges_and_topology_unchanged": true,
+  "screenshot_route_classes": [
+    "footway"
+  ],
+  "routes": {
+    "astar": 818.5,
+    "dijkstra": 818.5,
+    "bfs": 820.9
+  },
+  "date": "2026-11-28",
+  "policy": "walking uses only pedestrian, footway, path and steps; no road or cycleway fallback",
+  "legacy_dataset_guard": true,
+  "dataset_sha256": "d1e2dbec37525d904b7dc8dbf78f0afedb9a47199de423d494c2d617af865c91",
+  "backend_tests_passed": 61,
+  "frontend_tests_passed": 24,
+  "frontend_lint": "passed, zero warnings",
+  "frontend_build": "passed, zero warnings",
+  "route_coordinates": {
+    "start": [
+      47.9188,
+      106.9176
+    ],
+    "end": [
+      47.91807,
+      106.92598
+    ]
+  },
+  "limitation": "Straight endpoint connectors are not verified crossings; missing pedestrian connectivity returns no route."
+}

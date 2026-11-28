@@ -16,7 +16,7 @@ export const ALGO_STYLES = {
 } satisfies Record<AlgorithmKey, { color: string; label: string; weight: number; zIndexOffset: number; dashArray?: string }>;
 export const TRAVEL_MODES = [
     { key: 'all', icon: Globe2, label: 'Бүгд', desc: 'Авто болон бүх төрлийн замууд' },
-    { key: 'walking', icon: Footprints, label: 'Явган', desc: 'Явган хүний зам, жим, гудамж, шат' },
+    { key: 'walking', icon: Footprints, label: 'Явган', desc: 'Зөвхөн явган зам, явган бүс, жим, шат; холболтгүй бол маршрут олдохгүй' },
     { key: 'cycling', icon: Bike, label: 'Дугуй', desc: 'Унадаг дугуйн болон холимог замууд' },
     { key: 'transit', icon: BusFront, label: 'Автобус', desc: 'Замын ангиллаар шүүнэ; автобусны хуваарь тооцохгүй' },
     { key: 'driving', icon: Car, label: 'Машин', desc: 'Авто зам, суурин, гэр хорооллын зам' },

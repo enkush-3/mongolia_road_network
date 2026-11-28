@@ -75,10 +75,12 @@ class PathControllerTest {
   @Test
   void modeAliasesAndIgnoredCompatibilityFlags() throws Exception {
     for (String mode :
-        new String[] {"all", "walk", "walking", "bike", "cycling", "car", "driving", "transit"})
+        new String[] {"all", "bike", "cycling", "car", "driving", "transit"})
       mvc.perform(
               query().param("mode", mode).param("oneway", "true").param("turn_restriction", "true"))
           .andExpect(status().isOk());
+    for (String mode : new String[] {"walk", "walking"})
+      mvc.perform(query().param("mode", mode)).andExpect(status().isNotFound());
   }
 
   @Test

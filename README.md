@@ -121,6 +121,7 @@ GET /path?start_lat=47.921&start_lon=106.918&end_lat=47.925&end_lon=106.930&algo
 - Заавал: `start_lat`, `start_lon`, `end_lat`, `end_lon`.
 - `algo`: `dijkstra` (default), `astar`, `bfs`, `all`, эсвэл таслалаар тусгаарласан нэрс. `a*` alias хэвээр; төөрөгдүүлдэг `dfs` alias хасагдсан тул 400 хариу өгнө.
 - `mode`: `all`, `walking`/`walk`, `cycling`/`bike`, `transit`, `driving`/`car`; хуучин Mongolian/English alias-ууд хэвээр.
+- `walking` нь зөвхөн `footway`, `pedestrian`, `path`, `steps` ангиллын сүлжээгээр явна. Авто зам болон `cycleway`-ийг явган зам гэж таамаглахгүй; явган сүлжээ тасарсан бол авто зам руу fallback хийхгүй, 404 өгнө. Газрын зураг дээр сонгосон цэгийг ойрхон явган сүлжээтэй холбох эхлэл/төгсгөлийн шулуун хэсэг нь баталгаажуулсан гарц биш. Mode bit-ийн шинэ binary-г offline preprocess-оор дахин үүсгэсэн; runtime шүүлтүүр нь хуучин binary-ийн өргөн WALK bit-ийг мөн хязгаарлана.
 - Шүүлтүүр: `fclass`, `surface`, `bridge`, `tunnel`, `access`, `min_speed`.
 - `min_speed` нь **km/h нэгжтэй raw хурдын доод босго**. Хуучин `maxspeed` нь ижил утгатай alias; хоёул ирвэл хоосон биш `min_speed` давамгайлна. NaN, Infinity, сөрөг болон parse болохгүй утга 400; missing raw speed босгыг давахгүй. Энэ нь ETA хурдыг өөрчлөхгүй.
 - `surface` нь normalized бүтэн token тааруулна. `paved` нь asphalt/concrete/paving_stones зэрэг тодорхой хучилтын бүлэг; `unpaved` нь gravel/dirt/ground зэрэг өөр бүлэг. `unpaved` нь `paved`-д substring-аар таарахгүй. Raw surface байхгүй үед танигдсан paved/unpaved ангиллыг замын төрлөөс таамагладаг.
