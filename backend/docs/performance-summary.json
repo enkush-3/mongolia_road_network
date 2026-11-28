@@ -1,0 +1,102 @@
+{
+  "raw_dataset_bytes": 62771047,
+  "binary_dataset_bytes": 20434566,
+  "binary_sha256": "cf69e8e86c0d86a799434ba1d5e69638ea418fc4b0ebed2ea5dd555a81c54c70",
+  "original_nodes": 1934136,
+  "original_edges": 3973537,
+  "nodes": 182129,
+  "edges": 483239,
+  "graph_bytes": 46300108,
+  "grid_bytes": 27773444,
+  "workspace_bytes": 10199336,
+  "baseline_spring_startup_ms": 23792,
+  "spring_startup_ms": [
+    1765.0,
+    1620.0,
+    1548.0,
+    1536.0,
+    1585.0,
+    1625.0
+  ],
+  "tcp_ready_ms": [
+    2067.191,
+    1925.959,
+    1837.501,
+    1837.237,
+    1911.081,
+    1920.603
+  ],
+  "first_route_ready_ms": [
+    2203.154,
+    2014.564,
+    1922.004,
+    1927.339,
+    1993.967,
+    2011.24
+  ],
+  "baseline_heap_mib": 1267.4404296875,
+  "heap_after_startup_mib": [
+    91.771484375,
+    91.8232421875,
+    91.8203125,
+    91.8193359375,
+    91.8212890625,
+    91.822265625
+  ],
+  "jar_bytes": 17691252,
+  "cds_archive_bytes": 32763904,
+  "runtime_dependency_check": "No GeoTools/JTS/HSQLDB/build tool or raw dataset in runtime jar",
+  "snapping_modes": {
+    "all": {
+      "p50_ms": 0.010438,
+      "p95_ms": 0.04525,
+      "p99_ms": 0.172328
+    },
+    "walk": {
+      "p50_ms": 0.008843,
+      "p95_ms": 0.036911,
+      "p99_ms": 0.129991
+    },
+    "bike": {
+      "p50_ms": 0.007787,
+      "p95_ms": 0.032889,
+      "p99_ms": 0.122373
+    },
+    "transit": {
+      "p50_ms": 0.008802,
+      "p95_ms": 0.044541,
+      "p99_ms": 0.13623
+    },
+    "car": {
+      "p50_ms": 0.009174,
+      "p95_ms": 0.041797,
+      "p99_ms": 0.134244
+    }
+  },
+  "route_compute": {
+    "astar": {
+      "compute_p50_ms": 0.11,
+      "compute_p95_ms": 0.21,
+      "distance_m": 1243.1,
+      "visited_nodes": 334
+    },
+    "dijkstra": {
+      "compute_p50_ms": 0.55,
+      "compute_p95_ms": 0.68,
+      "distance_m": 1243.1,
+      "visited_nodes": 1410
+    },
+    "bfs": {
+      "compute_p50_ms": 0.3,
+      "compute_p95_ms": 0.4,
+      "distance_m": 1247.1,
+      "visited_nodes": 2144
+    }
+  },
+  "environment": {
+    "date": "2026-11-27",
+    "timezone": "Asia/Ulaanbaatar",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-26.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)"
+  }
+}

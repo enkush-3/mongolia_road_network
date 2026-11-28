@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
 
   backend:
@@ -9,9 +7,11 @@ services:
     ports:
       - "5000:5000"
     volumes:
-      - ./backend/shapefiles:/app/shapefiles:ro
+      - ./backend/data:/app/data
+    mem_limit: 512m
     environment:
-      - SHAPEFILE_PATH=/app/shapefiles/gis_osm_roads_free_1.shp
+      - DATASET_PATH=/app/data/road_graph.bin.gz
+      - DATASET_URL=${DATASET_URL:-}
 
 
   frontend:
@@ -19,7 +19,7 @@ services:
     container_name: road_frontend
     restart: always
     ports:
-      - "3000:5173"
+      - "3000:80"
     depends_on:
       - backend
 

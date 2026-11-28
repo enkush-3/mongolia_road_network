@@ -1,0 +1,39 @@
+{
+  "method": "systemd transient services, kernel cgroup-v2 MemoryMax and MemorySwapMax=0; Docker daemon unavailable",
+  "runs": [
+    {
+      "limit_mib": 512,
+      "xmx_mib": 256,
+      "tcp_ready_ms": 2874.24,
+      "systemd_cgroup": {
+        "MainPID": "87171",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mrng-cds-memory-512.service",
+        "MemoryCurrent": "202616832",
+        "MemoryPeak": "202616832",
+        "MemoryMax": "536870912",
+        "MemorySwapMax": "0"
+      },
+      "heap_after_full_gc": "87171:\n def new generation   total 44864K, used 0K [0x00000000f0000000, 0x00000000f30a0000, 0x00000000f5550000)\n  eden space 39936K,   0% used [0x00000000f0000000, 0x00000000f0000000, 0x00000000f2700000)\n  from space 4928K,   0% used [0x00000000f2700000, 0x00000000f2700000, 0x00000000f2bd0000)\n  to   space 4928K,   0% used [0x00000000f2bd0000, 0x00000000f2bd0000, 0x00000000f30a0000)\n tenured generation   total 99452K, used 89503K [0x00000000f5550000, 0x00000000fb66f000, 0x0000000100000000)\n   the space 99452K,  89% used [0x00000000f5550000, 0x00000000facb7e00, 0x00000000facb7e00, 0x00000000fb66f000)\n Metaspace       used 2568K, committed 2816K, reserved 1114112K\n  class space    used 406K, committed 512K, reserved 1048576K\n",
+      "process_memory": "VmHWM:\t  214060 kB\nVmRSS:\t  214060 kB\nThreads:\t29",
+      "startup_log": "2026-11-27 15:08:48.281  INFO 87171 --- [           main] a.m.MongoliaRoadNetworkApplication       : Starting MongoliaRoadNetworkApplication using Java 21.0.13.1 on enkush-3-A29R with PID 87171 (/home/enkush-3/Desktop/Git/mongolia_road_network/backend/target/runtime/application.jar started by enkush-3 in /home/enkush-3/Desktop/Git/mongolia_road_network/backend/target/runtime)\n2026-11-27 15:08:48.310  INFO 87171 --- [           main] a.m.MongoliaRoadNetworkApplication       : No active profile set, falling back to 1 default profile: \"default\"\n2026-11-27 15:08:49.001  INFO 87171 --- [-dataset-loader] a.m.graph.GraphConfiguration             : MRNG loaded: nodes=182129, directedEdges=483239, geometryPoints=3490298, arraysMiB=44, loadMs=868\n2026-11-27 15:08:49.309  INFO 87171 --- [-dataset-loader] a.m.graph.GraphConfiguration             : Spatial grid: points=1934136, arraysMiB=21, buildMs=252\n2026-11-27 15:08:49.378  INFO 87171 --- [-dataset-loader] a.m.graph.GraphConfiguration             : Routing pool: workspaces=2, arraysMiB=9\n2026-11-27 15:08:49.497  INFO 87171 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 5002 (http)\n2026-11-27 15:08:49.502  INFO 87171 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\n2026-11-27 15:08:49.503  INFO 87171 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.68]\n2026-11-27 15:08:49.552  INFO 87171 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\n2026-11-27 15:08:49.553  INFO 87171 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1167 ms\n2026-11-27 15:08:49.779  INFO 87171 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 5002 (http) with context path ''\n2026-11-27 15:08:49.789  INFO 87171 --- [           main] a.m.MongoliaRoadNetworkApplication       : Started MongoliaRoadNetworkApplication in 2.319 seconds (JVM running for 2.822)\n2026-11-27 15:08:49.949  INFO 87171 --- [0.1-5002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-11-27 15:08:49.949  INFO 87171 --- [0.1-5002-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-11-27 15:08:49.950  INFO 87171 --- [0.1-5002-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms\n",
+      "api_verification": "passed"
+    },
+    {
+      "limit_mib": 256,
+      "xmx_mib": 160,
+      "tcp_ready_ms": 1881.16,
+      "systemd_cgroup": {
+        "MainPID": "87291",
+        "ControlGroup": "/user.slice/user-1000.slice/user@1000.service/app.slice/mrng-cds-memory-256.service",
+        "MemoryCurrent": "194797568",
+        "MemoryPeak": "194797568",
+        "MemoryMax": "268435456",
+        "MemorySwapMax": "0"
+      },
+      "heap_after_full_gc": "87291:\n def new generation   total 44352K, used 1024K [0x00000000f6000000, 0x00000000f9010000, 0x00000000f9550000)\n  eden space 39488K,   2% used [0x00000000f6000000, 0x00000000f61003d0, 0x00000000f8690000)\n  from space 4864K,   0% used [0x00000000f8690000, 0x00000000f8690000, 0x00000000f8b50000)\n  to   space 4864K,   0% used [0x00000000f8b50000, 0x00000000f8b50000, 0x00000000f9010000)\n tenured generation   total 98300K, used 88467K [0x00000000f9550000, 0x00000000ff54f000, 0x0000000100000000)\n   the space 98300K,  89% used [0x00000000f9550000, 0x00000000febb4d68, 0x00000000febb4e00, 0x00000000ff54f000)\n Metaspace       used 2565K, committed 2816K, reserved 1114112K\n  class space    used 405K, committed 512K, reserved 1048576K\n",
+      "process_memory": "VmHWM:\t  212928 kB\nVmRSS:\t  212928 kB\nThreads:\t27",
+      "startup_log": "2026-11-27 15:08:51.923  INFO 87291 --- [           main] a.m.MongoliaRoadNetworkApplication       : Starting MongoliaRoadNetworkApplication using Java 21.0.13.1 on enkush-3-A29R with PID 87291 (/home/enkush-3/Desktop/Git/mongolia_road_network/backend/target/runtime/application.jar started by enkush-3 in /home/enkush-3/Desktop/Git/mongolia_road_network/backend/target/runtime)\n2026-11-27 15:08:51.929  INFO 87291 --- [           main] a.m.MongoliaRoadNetworkApplication       : No active profile set, falling back to 1 default profile: \"default\"\n2026-11-27 15:08:52.626  INFO 87291 --- [-dataset-loader] a.m.graph.GraphConfiguration             : MRNG loaded: nodes=182129, directedEdges=483239, geometryPoints=3490298, arraysMiB=44, loadMs=767\n2026-11-27 15:08:52.802  INFO 87291 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 5002 (http)\n2026-11-27 15:08:52.808  INFO 87291 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]\n2026-11-27 15:08:52.808  INFO 87291 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.68]\n2026-11-27 15:08:52.839  INFO 87291 --- [-dataset-loader] a.m.graph.GraphConfiguration             : Spatial grid: points=1934136, arraysMiB=21, buildMs=209\n2026-11-27 15:08:52.904  INFO 87291 --- [-dataset-loader] a.m.graph.GraphConfiguration             : Routing pool: workspaces=2, arraysMiB=9\n2026-11-27 15:08:52.921  INFO 87291 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext\n2026-11-27 15:08:52.921  INFO 87291 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 953 ms\n2026-11-27 15:08:53.165  INFO 87291 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 5002 (http) with context path ''\n2026-11-27 15:08:53.175  INFO 87291 --- [           main] a.m.MongoliaRoadNetworkApplication       : Started MongoliaRoadNetworkApplication in 1.531 seconds (JVM running for 1.852)\n2026-11-27 15:08:53.321  INFO 87291 --- [0.1-5002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'\n2026-11-27 15:08:53.322  INFO 87291 --- [0.1-5002-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'\n2026-11-27 15:08:53.323  INFO 87291 --- [0.1-5002-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms\n",
+      "api_verification": "passed"
+    }
+  ]
+}

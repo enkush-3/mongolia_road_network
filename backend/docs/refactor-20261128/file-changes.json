@@ -1,0 +1,158 @@
+{
+  "workspace_root": "/home/enkush-3/Desktop/Git/mongolia_road_network",
+  "baseline": "Phase 1 start: source-before.tgz snapshot taken 2026-11-28; raw resource deletions verified against Git HEAD",
+  "scope": "Phase 1\u20135 source/config changes and new refactor-20261128 evidence; existing historical docs and unchanged pre-existing compact-engine files are excluded",
+  "baseline_git_head": "7b7667640be8199861174317779d9bb1e5a28311",
+  "deleted": [
+    "backend/src/main/java/algorithm/mongolia_road_network/controller/HomeController.java",
+    "backend/src/main/java/algorithm/mongolia_road_network/model/Edge.java",
+    "backend/src/main/java/algorithm/mongolia_road_network/model/Node.java",
+    "backend/src/main/java/algorithm/mongolia_road_network/model/Response.java",
+    "backend/src/main/resources/data/gis_osm_roads_free_1.cpg",
+    "backend/src/main/resources/data/gis_osm_roads_free_1.dbf",
+    "backend/src/main/resources/data/gis_osm_roads_free_1.prj",
+    "backend/src/main/resources/data/gis_osm_roads_free_1.shp",
+    "backend/src/main/resources/data/gis_osm_roads_free_1.shx",
+    "backend/src/test/java/algorithm/mongolia_road_network/Controller/HomeControllerTest.java",
+    "backend/src/test/java/algorithm/mongolia_road_network/model/EdgeTest.java",
+    "backend/src/test/java/algorithm/mongolia_road_network/model/NodeTest.java",
+    "frontend/src/api/Waypoints.tsx",
+    "frontend/src/components/MapComponent/Map.css",
+    "frontend/src/components/MapComponent/map.tsx",
+    "frontend/src/components/SideBar/Sidebar.css",
+    "frontend/src/components/SideBar/sidebar.tsx",
+    "frontend/src/components/shared/Buttons.tsx",
+    "frontend/src/pages/Home/Home.css",
+    "frontend/src/pages/Home/Home.tsx",
+    "pipeline.md"
+  ],
+  "moved": [
+    {
+      "from": "backend/src/main/java/algorithm/mongolia_road_network/service/Algorithm/AStarAlgorithm.java",
+      "to": "backend/src/main/java/algorithm/mongolia_road_network/service/algorithm/AStarAlgorithm.java"
+    },
+    {
+      "from": "backend/src/main/java/algorithm/mongolia_road_network/service/Algorithm/Algorithm.java",
+      "to": "backend/src/main/java/algorithm/mongolia_road_network/service/algorithm/Algorithm.java"
+    },
+    {
+      "from": "backend/src/main/java/algorithm/mongolia_road_network/service/Algorithm/BreadthFirstSearchAlgorithm.java",
+      "to": "backend/src/main/java/algorithm/mongolia_road_network/service/algorithm/BreadthFirstSearchAlgorithm.java"
+    },
+    {
+      "from": "backend/src/main/java/algorithm/mongolia_road_network/service/Algorithm/DijkstraAlgorithm.java",
+      "to": "backend/src/main/java/algorithm/mongolia_road_network/service/algorithm/DijkstraAlgorithm.java"
+    },
+    {
+      "from": "backend/src/test/java/algorithm/mongolia_road_network/Controller/PathControllerTest.java",
+      "to": "backend/src/test/java/algorithm/mongolia_road_network/controller/PathControllerTest.java"
+    },
+    {
+      "from": "backend/src/test/java/algorithm/mongolia_road_network/service/Algorithm/AStarAlgorithmTests.java",
+      "to": "backend/src/test/java/algorithm/mongolia_road_network/service/algorithm/AStarAlgorithmTests.java"
+    },
+    {
+      "from": "backend/src/test/java/algorithm/mongolia_road_network/service/Algorithm/AlgorithmTests.java",
+      "to": "backend/src/test/java/algorithm/mongolia_road_network/service/algorithm/AlgorithmTests.java"
+    },
+    {
+      "from": "backend/src/test/java/algorithm/mongolia_road_network/service/Algorithm/BreadthFirstSearchAlgorithmTest.java",
+      "to": "backend/src/test/java/algorithm/mongolia_road_network/service/algorithm/BreadthFirstSearchAlgorithmTest.java"
+    },
+    {
+      "from": "backend/src/test/java/algorithm/mongolia_road_network/service/Algorithm/DijkstraAlgorithmTest.java",
+      "to": "backend/src/test/java/algorithm/mongolia_road_network/service/algorithm/DijkstraAlgorithmTest.java"
+    }
+  ],
+  "created": [
+    ".github/workflows/ci.yml",
+    "backend/docs/refactor-20261128/FILE_CHANGES.md",
+    "backend/docs/refactor-20261128/PHASE5_REPORT.md",
+    "backend/docs/refactor-20261128/VERIFICATION.md",
+    "backend/docs/refactor-20261128/api-verification-cds-256m.json",
+    "backend/docs/refactor-20261128/api-verification-cds-512m.json",
+    "backend/docs/refactor-20261128/core-preservation.json",
+    "backend/docs/refactor-20261128/dataset-comparison.json",
+    "backend/docs/refactor-20261128/file-changes.json",
+    "backend/docs/refactor-20261128/frontend-regression.json",
+    "backend/docs/refactor-20261128/memory-verification.json",
+    "backend/docs/refactor-20261128/microbenchmark.json",
+    "backend/docs/refactor-20261128/phase5-verification.json",
+    "backend/docs/refactor-20261128/snapping-benchmark.json",
+    "backend/docs/refactor-20261128/verification-summary.json",
+    "backend/src/main/java/algorithm/mongolia_road_network/config/WebConfiguration.java",
+    "backend/src/test/java/algorithm/mongolia_road_network/controller/CorsConfigurationTest.java",
+    "backend/src/test/java/algorithm/mongolia_road_network/graph/RouteFilterTest.java",
+    "frontend/deployment-config.test.ts",
+    "frontend/e2e/routing.spec.ts",
+    "frontend/nginx.conf",
+    "frontend/playwright.config.ts",
+    "frontend/src/features/map/components/MapView.css",
+    "frontend/src/features/map/components/MapView.tsx",
+    "frontend/src/features/map/hooks/useLeafletMap.ts",
+    "frontend/src/features/map/mapLayers.tsx",
+    "frontend/src/features/routing/api/routingApi.test.ts",
+    "frontend/src/features/routing/api/routingApi.ts",
+    "frontend/src/features/routing/components/EndpointFields.tsx",
+    "frontend/src/features/routing/components/FilterPanel.tsx",
+    "frontend/src/features/routing/components/ManualCoordDialog.tsx",
+    "frontend/src/features/routing/components/RouteResults.tsx",
+    "frontend/src/features/routing/components/RoutingPanel.css",
+    "frontend/src/features/routing/components/RoutingPanel.test.tsx",
+    "frontend/src/features/routing/components/RoutingPanel.tsx",
+    "frontend/src/features/routing/components/TravelModeSelector.tsx",
+    "frontend/src/features/routing/constants.ts",
+    "frontend/src/features/routing/hooks/useRouting.test.ts",
+    "frontend/src/features/routing/hooks/useRouting.ts",
+    "frontend/src/features/routing/types.ts",
+    "frontend/src/index.css",
+    "frontend/src/test/deferred.ts",
+    "frontend/src/test/setup.ts",
+    "frontend/vitest.config.ts"
+  ],
+  "modified": [
+    ".gitignore",
+    "README.md",
+    "backend/scripts/verify_api.py",
+    "backend/scripts/verify_memory.py",
+    "backend/src/main/java/algorithm/mongolia_road_network/controller/PathController.java",
+    "backend/src/main/java/algorithm/mongolia_road_network/graph/RoadRules.java",
+    "backend/src/main/java/algorithm/mongolia_road_network/graph/RouteFilter.java",
+    "backend/src/main/java/algorithm/mongolia_road_network/graph/RoutingEngine.java",
+    "backend/src/main/resources/application.properties",
+    "backend/src/preprocess/java/algorithm/mongolia_road_network/tools/BuildGraphTool.java",
+    "backend/src/test/java/algorithm/mongolia_road_network/graph/WorkspaceAndRulesTest.java",
+    "backend/src/test/java/algorithm/mongolia_road_network/service/GraphServiceTest.java",
+    "docker-compose.yaml",
+    "frontend/Dockerfile",
+    "frontend/README.md",
+    "frontend/package.json",
+    "frontend/pnpm-lock.yaml",
+    "frontend/src/App.tsx",
+    "frontend/vite.config.ts"
+  ],
+  "regenerated_runtime_dataset": "backend/data/road_graph.bin.gz",
+  "previously_untracked_deleted": [
+    "frontend/src/components/MapComponent/Map.css"
+  ],
+  "npm_removed_unused": [
+    "@deck.gl/react",
+    "@react-google-maps/api",
+    "@types/mapbox-gl",
+    "deck.gl",
+    "mapbox-gl",
+    "maplibre-gl",
+    "react-leaflet",
+    "react-map-gl"
+  ],
+  "npm_moved_to_dev": [
+    "@types/leaflet"
+  ],
+  "maven_removed_from_project": [],
+  "maven_runtime_to_preprocess_only": [
+    "org.geotools:gt-shapefile",
+    "org.geotools:gt-main",
+    "org.geotools:gt-epsg-hsql"
+  ],
+  "maven_note": "GeoTools profile isolation predates Phase 1; these dependencies are retained for offline preprocessing, not deleted from the project. Phase 5 removes no dependencies."
+}

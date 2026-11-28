@@ -1,0 +1,21 @@
+{
+  "results": [
+    "layout 320x568: 5 modes, full map, 3 drawer cycles",
+    "layout 390x844: 5 modes, full map, 3 drawer cycles",
+    "layout 767x1024: 5 modes, full map, 3 drawer cycles",
+    "layout 768x1024: 5 modes, full map, 3 drawer cycles",
+    "layout 1440x1000: 5 modes, full map, 3 drawer cycles",
+    "layout 844x390: 5 modes, full map, 3 drawer cycles",
+    "presets and swap preserve both markers",
+    "manual coordinates update endpoints and markers",
+    "all 5 travel modes selectable",
+    "all algorithms return real routes; visibility toggles preserve markers",
+    "WCAG AA axe scan with routing results: no violations",
+    "A*, Dijkstra, BFS each work individually",
+    "advanced filters selectable; accessibility scan passes",
+    "clear removes markers, paths, results; map instance stays stable",
+    "map click, marker drag, geolocation preserve endpoint flow",
+    "loaded tiles cover all 9 viewport sample points after mobile sheet closes"
+  ],
+  "errors": []
+}

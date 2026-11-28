@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-28",
+  "backend_junit": {
+    "tests": 57,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend_vitest": {
+    "passed": 23
+  },
+  "frontend_playwright": {
+    "passed": 8,
+    "channel": "chrome"
+  },
+  "checks": {
+    "frontend_build": "passed, 0 errors, 0 warnings",
+    "frontend_lint": "passed, 0 errors, 0 warnings",
+    "frozen_offline_install": "passed",
+    "docker_compose_config": "passed",
+    "git_diff_check": "passed"
+  },
+  "docker_image_build": "not run: Docker daemon unavailable",
+  "dataset": {
+    "bytes": 20486032,
+    "sha256": "cff04ac1d48782f33f4c8d430b984111380070ffa37b6853c29ca2bcb157eff3"
+  },
+  "core_source_preservation": {
+    "CompactRoadGraph": true,
+    "SpatialGridIndex": true,
+    "SearchWorkspacePool": true,
+    "SearchWorkspace": true,
+    "SearchProblem": true,
+    "Algorithm": true,
+    "AStarAlgorithm": true,
+    "DijkstraAlgorithm": true,
+    "BreadthFirstSearchAlgorithm": true
+  },
+  "memory_method": "systemd user services with kernel cgroup-v2 MemoryMax, MemorySwapMax=0; not a Docker image test",
+  "memory_runs": [
+    {
+      "limit_mib": 512,
+      "xmx_mib": 256,
+      "sample": 0,
+      "tcp_ready_ms": 1292.797,
+      "first_route_ready_ms": 1370.137,
+      "heap_after_gc_mib": 92.046,
+      "cgroup_peak_mib": 195.836
+    },
+    {
+      "limit_mib": 512,
+      "xmx_mib": 256,
+      "sample": 1,
+      "tcp_ready_ms": 1110.215,
+      "first_route_ready_ms": 1166.052,
+      "heap_after_gc_mib": 92.091,
+      "cgroup_peak_mib": 182.617
+    },
+    {
+      "limit_mib": 512,
+      "xmx_mib": 256,
+      "sample": 2,
+      "tcp_ready_ms": 981.944,
+      "first_route_ready_ms": 1023.965,
+      "heap_after_gc_mib": 92.091,
+      "cgroup_peak_mib": 183.219
+    },
+    {
+      "limit_mib": 256,
+      "xmx_mib": 160,
+      "sample": 0,
+      "tcp_ready_ms": 908.582,
+      "first_route_ready_ms": 958.941,
+      "heap_after_gc_mib": 92.088,
+      "cgroup_peak_mib": 179.07
+    },
+    {
+      "limit_mib": 256,
+      "xmx_mib": 160,
+      "sample": 1,
+      "tcp_ready_ms": 928.805,
+      "first_route_ready_ms": 971.841,
+      "heap_after_gc_mib": 92.087,
+      "cgroup_peak_mib": 178.023
+    },
+    {
+      "limit_mib": 256,
+      "xmx_mib": 160,
+      "sample": 2,
+      "tcp_ready_ms": 986.5,
+      "first_route_ready_ms": 1045.283,
+      "heap_after_gc_mib": 92.082,
+      "cgroup_peak_mib": 179.184
+    }
+  ],
+  "phase5_evidence": "phase5-verification.json"
+}

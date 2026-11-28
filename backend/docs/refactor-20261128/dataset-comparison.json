@@ -1,0 +1,84 @@
+[
+  {
+    "dataset": "before 2026-11-27",
+    "nodes": 182129,
+    "edges": 483239,
+    "geometry_points": 3490298,
+    "original_nodes": 1934136,
+    "original_edges": 3973537,
+    "indexed_points": 1934136,
+    "graph_bytes": 46300108,
+    "grid_bytes": 27773444,
+    "workspace_bytes": 10199336,
+    "bridge_edges": 0,
+    "tunnel_edges": 0,
+    "routes": [
+      {
+        "preset": 1,
+        "dijkstra_m": 4173.5,
+        "astar_m": 4173.5,
+        "bfs_m": 4258.5
+      },
+      {
+        "preset": 2,
+        "dijkstra_m": 14199.5,
+        "astar_m": 14199.5,
+        "bfs_m": 41493.3
+      },
+      {
+        "preset": 3,
+        "dijkstra_m": 10844.9,
+        "astar_m": 10844.9,
+        "bfs_m": 12340.0
+      },
+      {
+        "preset": 4,
+        "dijkstra_m": 224812.1,
+        "astar_m": 224812.1,
+        "bfs_m": 879590.8
+      }
+    ],
+    "sha256": "cf69e8e86c0d86a799434ba1d5e69638ea418fc4b0ebed2ea5dd555a81c54c70"
+  },
+  {
+    "dataset": "regenerated 2026-11-28",
+    "nodes": 184546,
+    "edges": 487851,
+    "geometry_points": 3485686,
+    "original_nodes": 1934136,
+    "original_edges": 3973537,
+    "indexed_points": 1934136,
+    "graph_bytes": 46449468,
+    "grid_bytes": 27773444,
+    "workspace_bytes": 10334688,
+    "bridge_edges": 2469,
+    "tunnel_edges": 280,
+    "routes": [
+      {
+        "preset": 1,
+        "dijkstra_m": 4173.5,
+        "astar_m": 4173.5,
+        "bfs_m": 4258.5
+      },
+      {
+        "preset": 2,
+        "dijkstra_m": 14199.5,
+        "astar_m": 14199.5,
+        "bfs_m": 41263.1
+      },
+      {
+        "preset": 3,
+        "dijkstra_m": 10844.9,
+        "astar_m": 10844.9,
+        "bfs_m": 12340.0
+      },
+      {
+        "preset": 4,
+        "dijkstra_m": 224812.1,
+        "astar_m": 224812.1,
+        "bfs_m": 879590.8
+      }
+    ],
+    "sha256": "cff04ac1d48782f33f4c8d430b984111380070ffa37b6853c29ca2bcb157eff3"
+  }
+]

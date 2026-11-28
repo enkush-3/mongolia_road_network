@@ -92,3 +92,17 @@ frontend/mongolia_road_network/yarn.lock
 backend/logs/
 backend/*.log
 backend/temp/
+# Offline road source data and generated binary graph
+backend/shapefiles/
+*.shp
+*.dbf
+*.shx
+*.prj
+*.cpg
+backend/data/*.bin.gz
+# Ship the verified compact dataset so cloud container builds are self-contained.
+!backend/data/road_graph.bin.gz
+**/.vercel/
+backend/scripts/__pycache__/
+frontend/playwright-report/
+frontend/test-results/

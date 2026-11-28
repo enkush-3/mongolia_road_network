@@ -1,252 +1,222 @@
-# Mongolia Road Network – Замын хамгийн дөт замын систем
+# Mongolia Road Network
 
-**Mongolia Road Network** нь Монгол улсын зам сүлжээний дагуу хамгийн богино замыг алгоритмаар олж, газрын зураг дээр харуулах вэб аппликейшн юм.  
-Backend: **Java Spring Boot** + GeoTools (Shapefile боловсруулах)  
-Frontend: **React + Leaflet** (maps) + Tailwind CSS  
-Контейнержуулалт: **Docker** + **Nginx**
+Монголын замын сүлжээн дээр A*, Dijkstra, BFS алгоритмаар маршрут тооцоолж, React + Leaflet газрын зурагт харуулах апп.
 
-## Агуулга
+Backend нь Java 21 / Spring Boot 2.7.5. Shapefile-ийг **offline нэг удаа** боловсруулж, runtime дээр GeoTools/JTS-гүй компакт CSR граф уншина. Frontend: React 19, TypeScript, Vite, Leaflet.
 
-- [Функциональ боломжууд](#функциональ-боломжууд)
-- [Технологийн стек](#технологийн-стек)
-- [Суулгах ба ажиллуулах](#суулгах-ба-ажиллуулах)
-  - [А. Docker ашиглах (бүрэн контейнержуулалт)](#а-docker-ашиглах-бүрэн-контейнержуулалт)
-    - [Docker болон Docker Compose суулгах](#docker-болон-docker-compose-суулгах)
-      - [Windows](#windows)
-      - [macOS](#macos)
-      - [Linux (Ubuntu/Debian)](#linux-ubuntudebian)
-    - [Shapefile бэлтгэх](#shapefile-бэлтгэх)
-    - [Docker-ээр ажиллуулах](#docker-ээр-ажиллуулах)
-  - [Б. Уламжлалт арга (Java + Maven)](#б-уламжлалт-арга-java--maven)
-- [Хэрэглэх заавар](#хэрэглэх-заавар)
-- [API баримт бичиг](#api-баримт-бичиг)
-- [Алдааг олж засварлах](#алдааг-олж-засварлах)
-- [Лиценз](#лиценз)
+## Ажиллуулах
 
----
+Java 21, Maven 3.8+, Node.js 24+, pnpm 11.2.2 шаардлагатай. Java кодыг одоогийн Spring Framework-ийн class scanner-т нийцүүлэн Java 17 bytecode болгон compile хийдэг; runtime нь Java 21.
 
-## Функциональ боломжууд
+### 1. Dataset бэлтгэх
 
-- **Алгоритмууд**:
-  - Dijkstra (анхдагч)
-  - A* (A star) – heuristic-тэй
-  - BFS (Breadth‑First Search)
-- **Замын шинж чанарууд**:
-  - Замын ангилал (motorway, primary, residential гэх мэт)
-  - Хурдны хязгаар (хэрэв өгөгдөлд байвал)
-- **Интерактив газрын зураг**:
-  - Leaflet-ээр хийгдсэн, зүүн талын sidebar-ээс алгоритм солих
-  - Ногоон цэг – эхлэл, улаан цэг – төгсгөл
-- **Хурдан, тогтвортой**:
-  - Backend нь Spring Boot REST API, frontend нь React + Nginx-ээр static үйлчилнэ.
+Дараах файлуудыг `backend/shapefiles/` хавтаст хамт байрлуулна:
 
----
+- `gis_osm_roads_free_1.shp`
+- `gis_osm_roads_free_1.dbf`
+- `gis_osm_roads_free_1.shx`
+- `gis_osm_roads_free_1.prj`
+- `gis_osm_roads_free_1.cpg`
 
-## Технологийн стек
+Төслийн үндсэн хавтаснаас:
 
-| Хэсэг        | Технологи                                                               |
-|--------------|-------------------------------------------------------------------------|
-| Backend      | Java 21, Spring Boot 2.7.5, Maven, GeoTools, JTS, Shapefile (OSM)       |
-| Frontend     | React 19, Vite, TypeScript, Leaflet, Tailwind CSS                       |
-| Веб сервер   | Nginx (production дээр frontend-д), Spring Boot embedded Tomcat         |
-| Контейнержуулалт | Docker, Docker Compose                                               |
-| Өгөгдлийн сан | (Энэ хувилбарт шаардлагагүй) – зөвхөн shapefile уншина                 |
-
----
-
-## Суулгах ба ажиллуулах
-
-Та хоёр аргаар ажиллуулж болно: **Docker** (бүх орчинд адил, хялбар) эсвэл **Java + Maven** (хөгжүүлэлт/туршилтад).
-
-### А. Docker ашиглах (бүрэн контейнержуулалт)
-
-Энэ арга нь backend, frontend-ийг тусдаа контейнерт хийж, Nginx-ээр фронтэд үйлчилнэ. Хамгийн хялбар бөгөөд бүх OS-д адил.
-
-#### Docker болон Docker Compose суулгах
-
-##### Windows
-1. [Docker Desktop for Windows](https://docs.docker.com/desktop/install/windows-install/) татаж суулгана.
-2. Суулгасны дараа Docker Desktop-г ажиллуулна (WSL2 ашиглахыг зөвлөж байна).
-3. Командын мөр (cmd/powershell)-ээс `docker --version` ажилладаг эсэх шалгана.
-
-##### macOS
-1. [Docker Desktop for Mac](https://docs.docker.com/desktop/install/mac-install/) татаж суулгана.
-2. Аппыг нээж, `docker --version` командыг терминалд шалгана.
-
-##### Linux (Ubuntu/Debian)
 ```bash
-# Docker
-sudo apt update
-sudo apt install docker.io
-sudo systemctl start docker
-sudo systemctl enable docker
-# Хэрэглэгчээ docker бүлэгт нэмэх (sudoгүй ажиллуулах)
-sudo usermod -aG docker $USER
-# Гарч дахин нэвтрэх эсвэл `newgrp docker`
-
-# Docker Compose V2
-sudo apt install docker-compose-v2   # эсвэл docker-compose-plugin
-# шалгах
-docker compose version
+cd backend
+MAVEN_OPTS="-Xmx1024m" mvn -Ppreprocess -DskipTests compile exec:java \
+  -Dexec.args="shapefiles/gis_osm_roads_free_1.shp data/road_graph.bin.gz"
 ```
 
-#### Docker-ээр ажиллуулах
+Энэ build-only profile GeoTools-ийг ашиглана. Offline хөрвүүлэлтэд ойролцоогоор 1 GB heap боломжтой орчин ашиглана. **Runtime контейнерт Shapefile болон GeoTools хэрэггүй.**
 
-1. Төслийн үндсэн хавтас руу шилжинэ:
-   ```bash
-   cd mongolia_road_network
-   ```
-2. (Эхний удаа) дүрсүүдийг байгуулж, контейнерүүдийг дэвсгэр горимд эхлүүлнэ:
-   ```bash
-   docker compose up -d
-   ```
-  - `backend` контейнер (Spring Boot, порт 5000)
-  - `frontend` контейнер (Nginx, порт 3000)
-3. Статус харах:
-   ```bash
-   docker compose ps
-   ```
-4. Лог харах:
-   ```bash
-   docker compose logs -f backend   # backend-ийн лог
-   docker compose logs -f frontend  # frontend-ийн лог
-   ```
-5. Хөтөч дээр `http://localhost:3000` нээнэ.
+Гаралт нь `backend/data/road_graph.bin.gz`. Баталгаажуулсан compact binary-г cloud build-д зориулан Git-д хадгална; raw dataset-ийг `.gitignore`-д оруулсан. Өгөгдөл шинэчлэгдэхэд дахин хөрвүүлнэ. App JAR-д raw dataset багцлагдахгүй.
 
-Зогсоох:
+Bridge/tunnel нь `yes`, `t`, `true`, `1` утгыг том жижиг үсгээс үл хамааран танина. 2026-11-28-ны засварын дараах binary: **184,546 зангилаа, 487,851 чиглэлт ирмэг**, эх 1,934,136 snap байрлал хэвээр. Хуучин cache байвал шинэ binary-гаар солино; байгаа cache-ийг URL-аас автоматаар дахин татахгүй.
+
+### 2. Backend
+
+Өөрчлөлтийн дараа build, class-data archive бэлтгэх:
+
 ```bash
-docker compose down
+# backend/ хавтсанд
+./scripts/prepare_runtime.sh
+./scripts/run_backend.sh
 ```
-Хэрэв volume-г устгахыг хүсвэл (өгөгдлийн сан байхгүй учраас заавал биш):
+
+API: `http://localhost:5000`.
+
+Скрипт executable JAR-ийг library JAR-уудаас салгаж, тухайн JVM болон app хувилбарт зориулсан **CDS archive** бэлтгэнэ. Архивын training run жижиг хиймэл граф ашигладаг; бодит Shapefile-ийг дахин уншихгүй. App/JDK өөрчлөгдвөл runtime-ийг дахин бэлтгэнэ. Граф, индекс, workspace-ууд бүгд бэлэн болсны дараа HTTP сервер ажиллаж эхэлнэ.
+
+CDS-гүй энгийн ажиллуулах хувилбар:
+
 ```bash
-docker compose down -v
+mvn clean package
+java -Xms64m -Xmx256m -XX:+UseSerialGC -XX:+CompactStrings \
+  -jar target/BiyDaalt_1_1-0.0.1-SNAPSHOT.jar
 ```
 
-#### Docker-ийн тохиргоо (docker-compose.yaml)
+256 MiB **нийт RAM** хязгаарт heap-ийг 160 MiB болгоно:
 
-Файл дараах байдалтай байх ёстой (database-гүй):
-
-```yaml
-services:
-  backend:
-    build: ./backend
-    container_name: road_backend
-    ports:
-      - "5000:5000"
-    volumes:
-      - ./backend/shapefiles:/app/shapefiles:ro
-    environment:
-      - SHAPEFILE_PATH=/app/shapefiles/gis_osm_roads_free_1.shp
-  frontend:
-    build: ./frontend
-    container_name: road_frontend
-    ports:
-      - "3000:5137"
-    depends_on:
-      - backend
+```bash
+JAVA_OPTS="-Xms64m -Xmx160m -XX:+UseSerialGC -XX:+CompactStrings -XX:TieredStopAtLevel=1 -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=20 -XX:ActiveProcessorCount=2 -Dspring.backgroundpreinitializer.ignore=true" \
+  ./scripts/run_backend.sh
 ```
 
-> **Тайлбар**:
-> - Backend порт 5000, шууд API-д хандахад `http://localhost:5000/path?...`
-> - Frontend Nginx 5137 порт сонсож, хост дээр 3000-р портоор гарч өгнө.
+512 MiB контейнерт default `-Xmx256m` тохиргоо хэрэглэнэ. JVM heap болон нийт process/container memory нь өөр хэмжигдэхүүн.
 
----
+### 3. Frontend
 
-### Б. Уламжлалт арга (Java + Maven)
+Төслийн үндсэн хавтаснаас, өөр terminal-д:
 
-Docker-гүйгээр, зөвхөн backend-ээ Java-р шууд ажиллуулж, frontend-ээ хөгжүүлэлтийн горимд (Vite) тусдаа ажиллуулах.
+```bash
+cd frontend
+pnpm install --frozen-lockfile
+pnpm dev --host 127.0.0.1 --port 5173
+```
 
-#### Шаардлага
-- **Java 21** (`java --version`)
-- **Maven** 3.8+ (`mvn --version`)
-- **Node.js** 20+ (frontend-д)
+[http://localhost:5173](http://localhost:5173) нээнэ. Dev үед `/path` хүсэлтийг Vite backend руу proxy хийнэ; proxy target нь `VITE_API_URL` эсвэл `http://localhost:5000`. Production build-д `VITE_API_URL` өгвөл тэр API руу, өгөөгүй бол same-origin `/path` руу холбогдоно. Compose-ийн Nginx нь `/path`-г backend руу дамжуулна.
 
-#### Алхамууд
+### Docker
 
-1. **Backend build**
-   ```bash
-   cd backend
-   mvn clean package
-   ```
+Эхлээд dataset-ийг бэлтгэсний дараа төслийн үндсэн хавтаст:
 
-2. **Backend ажиллуулах** (Spring Boot)
-   ```bash
-   java -jar target/BiyDaalt_1_1-0.0.1-SNAPSHOT.jar
-   ```
-   API `http://localhost:5000` дээр боломжтой.
+```bash
+docker compose up --build -d
+docker compose logs -f backend
+```
 
-3. **Frontend build болон ажиллуулах**
-  - Шинэ терминал нээж:
-   ```bash
-   cd frontend
-   npm install   # эсвэл pnpm install
-   npm run dev   # эсвэл pnpm run dev
-   ```
-   Vite сервер `http://localhost:5173` дээр ажиллана.
+Frontend: `http://localhost:3000`; API: `http://localhost:5000`. Backend default RAM limit 512 MiB. Docker build CDS archive-ийг **runtime image-ийн JVM дээр** бэлтгэдэг. `backend/data` нь binary cache-ийн persistent mount.
 
-4. Хөтөч дээр `http://localhost:5173` нээж, API-ийн URL-г тохируулах шаардлагатай бол `vite.config.ts` эсвэл `.env` дотор `VITE_API_URL=http://localhost:5000` гэж заана.
+Frontend Nginx container-ийн порт **80**, Compose mapping **3000:80**. `docker compose config -q` тохиргоог шалгана. Docker daemon ажиллаагүй орчинд image build-ийн баталгаа өгөхгүй; доорх cgroup хэмжилт Docker image test биш.
 
-> **CORS асуудлаас зайлсхийх**: Бид Spring Boot дээр `@CrossOrigin(origins = "*")` ашигласан. Хэрэв ажиллахгүй бол дэлхийн CORS тохиргоог нэмнэ.
+## Vercel deploy
 
----
+Root `vercel.json` нь Beta Vercel Services ашиглана: Vite frontend, Java 21 container backend. `/path` нь backend руу, бусад хүсэлт frontend руу орно. Project root нь repository root; Node.js 24 сонгоно. Project-ийн production/preview environment-д `PORT=80` өгнө; локал backend default 5000 хэвээр. `VITE_API_URL` өгөх шаардлагагүй, frontend same-origin `/path` ашиглана. Баталгаажуулсан `backend/data/road_graph.bin.gz` нь Git-д хадгалагдаж, backend image-д багтана.
 
-## Хэрэглэх заавар
+Домэйн: `direction.enkush.site`. Domain тохиргооноос буцаасан CNAME target-ийг authoritative DNS provider дээр `direction` host-д тавина. Vercel DNS руу бүх nameserver-ийг солих шаардлагагүй.
 
-1. Зүүн талын sidebar-ээс **алгоритм** сонгоно (Dijkstra, A*, BFS).
-2. Газрын зураг дээр **ногоон маркер** (эхлэл) байрлуулна.
-3. Дараа нь **улаан маркер** (төгсгөл) байрлуулна.
-4. Систем автоматаар тооцоолж, хөх өнгийн **замыг** зурна.
-5. **Clear** товч – бүх маркер, замыг арилгана.
+## Dataset автоматаар татах
 
----
+```properties
+app.dataset.path=${DATASET_PATH:backend/data/road_graph.bin.gz}
+app.dataset.url=${DATASET_URL:}
+app.routing.workspaces=${ROUTING_WORKSPACES:2}
+app.cors.allowed-origins=${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+```
 
-## API баримт бичиг
+Локал файл байхгүй үед `DATASET_URL` өгөгдсөн бол татна. GitHub Releases-ийн 302 redirect дэмжинэ. Түр файлд татаж, binary header/array bounds/GZIP checksum-ийг шалгасны дараа atomic rename хийнэ. Бэлэн cache-ийг дахин татахгүй. URL байхгүй, файл олдохгүй бол BuildGraphTool ажиллуулах тухай тодорхой алдаа өгнө.
 
-**Endpoints**
+```bash
+DATASET_URL="https://your-host.example/road_graph.bin.gz" ./backend/scripts/run_backend.sh
+# Docker Compose нь DATASET_URL environment variable-ийг backend рүү дамжуулна.
+```
 
-### `GET /path`
-Хамгийн богино замыг олж, координатуудын жагсаалтыг буцаана.
+Dataset татах хугацаа нь локал файлтай startup хэмжилтэд орохгүй. `DATASET_PATH`-аар cache файлын байршлыг өөрчилж болно.
 
-| Параметр     | Төрөл    | Шаардлага | Тайлбар                             |
-|--------------|----------|-----------|--------------------------------------|
-| `start_lat`  | `double` | тийм      | Эхлэх цэгийн өргөрөг                 |
-| `start_lon`  | `double` | тийм      | Эхлэх цэгийн уртраг                 |
-| `end_lat`    | `double` | тийм      | Төгсгөл цэгийн өргөрөг               |
-| `end_lon`    | `double` | тийм      | Төгсгөл цэгийн уртраг               |
-| `algo`       | `string` | үгүй      | Алгоритмын нэр: `dijkstra`, `astar`, `bfs`. Анхдагч: `dijkstra` |
+## API
 
-**Хариу (JSON)**
+```text
+GET /path?start_lat=47.921&start_lon=106.918&end_lat=47.925&end_lon=106.930&algo=all&mode=walking
+```
+
+- Заавал: `start_lat`, `start_lon`, `end_lat`, `end_lon`.
+- `algo`: `dijkstra` (default), `astar`, `bfs`, `all`, эсвэл таслалаар тусгаарласан нэрс. `a*` alias хэвээр; төөрөгдүүлдэг `dfs` alias хасагдсан тул 400 хариу өгнө.
+- `mode`: `all`, `walking`/`walk`, `cycling`/`bike`, `transit`, `driving`/`car`; хуучин Mongolian/English alias-ууд хэвээр.
+- Шүүлтүүр: `fclass`, `surface`, `bridge`, `tunnel`, `access`, `min_speed`.
+- `min_speed` нь **km/h нэгжтэй raw хурдын доод босго**. Хуучин `maxspeed` нь ижил утгатай alias; хоёул ирвэл хоосон биш `min_speed` давамгайлна. NaN, Infinity, сөрөг болон parse болохгүй утга 400; missing raw speed босгыг давахгүй. Энэ нь ETA хурдыг өөрчлөхгүй.
+- `surface` нь normalized бүтэн token тааруулна. `paved` нь asphalt/concrete/paving_stones зэрэг тодорхой хучилтын бүлэг; `unpaved` нь gravel/dirt/ground зэрэг өөр бүлэг. `unpaved` нь `paved`-д substring-аар таарахгүй. Raw surface байхгүй үед танигдсан paved/unpaved ангиллыг замын төрлөөс таамагладаг.
+- Замын импортод хадгалсан чиглэлийг үргэлж мөрдөнө. UI-ийн ажилладаггүй oneway/turn restriction control болон unused waypoints field хасагдсан; хуучин query параметрүүдийг backend тэвчинэ.
+- CORS-ийг `CORS_ALLOWED_ORIGINS`-оор таслалаар жагсаан тохируулна. Default нь зөвхөн `http://localhost:5173,http://localhost:3000`.
+
+Nested алгоритмын хариу:
+
 ```json
 {
-  "path": [
-    { "lat": 47.921, "lon": 106.918 },
-    { "lat": 47.923, "lon": 106.920 }
-  ],
-  "total_distance": 1234.56
+  "astar": {
+    "path": [{"lat":47.921,"lng":106.918},{"lat":47.925,"lng":106.930}],
+    "total_distance": 1243.1,
+    "distance": 1243.1,
+    "execution_time_ms": 0.11,
+    "total_time": 111.9,
+    "time": 111.9,
+    "node_count": 334
+  }
 }
 ```
 
-**Алдааны хариу**
-```json
-{
-  "error": "Nearest node not found"
-}
+Энэ нь талбаруудын жишээ; бодит polyline бүх муруй координатыг агуулна. Top level дээр анхны амжилттай алгоритмын `path`, зай, хугацаа, compute time давхар ирдэг. Polyline нь өмнөх schema болох `{lat,lng}` объектуудаа хадгална. Зай метр, хугацаа секунд, compute time миллисекунд.
+
+Маршрутын зайг weighted алгоритмууд багасгана. Зорчих хугацаа өмнөх mode-specific хурдны загварыг хадгална: явган 1.39 m/s, дугуй 4.17, автобус 6.94, бусад 11.11. `node_count` нь одоо polyline point count биш, бодит хайлтаар expanded хийсэн графын оройн тоо; хоёр synthetic endpoint орохгүй.
+
+**BFS-ийн тайлбар:** BFS шахсан графын ирмэгийн тоогоор богино зам олно. Анхны shape vertex-ийн hop count-оос ялгаатай тул өмнөх BFS polyline/зай өөр байж болно. A*/Dijkstra-ийн distance objective хэвээр; E6/float хадгалалтаас жижиг тоон зөрүү гарч болно.
+
+## Frontend бүтэц
+
+```text
+frontend/src/
+  features/map/
+    components/MapView.tsx
+    hooks/useLeafletMap.ts
+    mapLayers.tsx
+  features/routing/
+    api/routingApi.ts
+    hooks/useRouting.ts
+    components/
+      RoutingPanel.tsx
+      EndpointFields.tsx
+      ManualCoordDialog.tsx
+      TravelModeSelector.tsx
+      FilterPanel.tsx
+      RouteResults.tsx
+    constants.ts
+    types.ts
+  App.tsx
+  main.tsx
+  index.css
 ```
 
-**Жишээ хүсэлт**
+`useRouting` нь endpoint, filter, result-ийн нэг эх үүсвэр. Цэг солих, swap, Clear, filter/algorithm өөрчлөх болон шинэ тооцоолол эхлэхэд өмнөх fetch-ийг AbortController-оор цуцалж, monotonic request ID-аар оройтож ирсэн success/error/finally-г үл хэрэгсдэг. Result карт болон map path хамт хүчингүй болно. A/B цэгүүд тусдаа nullable slot-той тул A-г арилгахад B-ийн байрлал, нэр хадгалагдана.
+
+Runtime frontend dependency нь React, React DOM, Leaflet, Lucide. Java package нь `service.algorithm`, controller тестүүд `controller` нэртэй. Ашиглагддаггүй MVC root controller, Node/Edge/Response model, raw runtime resource, хуучин planning файл хасагдсан.
+
+
+## Тест ба хэмжилт
+
+GitHub Actions-ийн `.github/workflows/ci.yml` нь push/PR үед Java 21 дээр backend тест, Node 24 дээр frozen pnpm install, lint, unit test, production build ажиллуулна. [Phase 5-ийн локал баталгаажуулалт ба файлын жагсаалт](backend/docs/refactor-20261128/PHASE5_REPORT.md).
+
+Frontend:
+
+```bash
+cd frontend
+pnpm test
+pnpm lint
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:browser
+# Суулгасан Chrome ашиглах бол PLAYWRIGHT_CHANNEL=chrome pnpm test:browser
 ```
-http://localhost:5000/path?start_lat=47.921&start_lon=106.918&end_lat=47.925&end_lon=106.930&algo=astar
+
+Browser тест нь backend-ийн бэлтгэсэн runtime шаардана; server байхгүй бол Playwright backend ба Vite-ийг асаана, ажиллаж буй server-ийг дахин ашиглана. Зургаан viewport, бодит маршрут, маркер чирэх, Clear болон хуучин хариуг үл хэрэгсэх ажиллагааг шалгана.
+
+```bash
+cd backend
+mvn clean test
+python3 scripts/verify_api.py
+
+# Бэлдсэн CDS runtime-ийг Linux cgroup v2 / systemd user service-ээр шалгах:
+python3 scripts/verify_memory.py
+
+# Spring-гүй primitive graph/snapping/algorithm benchmark:
+mvn test-compile
+java -Xmx256m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 \
+  -cp target/classes:target/test-classes \
+  algorithm.mongolia_road_network.graph.CompactGraphBenchmark data/road_graph.bin.gz
 ```
 
----
+- [Аудит, нийцлийн дүрэм](backend/docs/COMPACT_GRAPH_AUDIT.md)
+- [Хэмжилтийн тайлан](backend/docs/PERFORMANCE.md)
+- [Binary format ба архитектур](backend/docs/COMPACT_GRAPH_FORMAT.md)
+- [2026-11-28 засвар ба шинэ баталгаажуулалт](backend/docs/refactor-20261128/VERIFICATION.md)
 
-## Хэрэглэх зааварчилгаа (алхам алхмаар)
+`PROJECT_CODE_REPORT_MN.md` болон Word тайлан нь 2026-11-27-ны аудитын snapshot; дээрх засварын дараах код, зам, хэмжилтийн одоогийн тайлбарыг энэ README болон шинэ баталгаажуулалтаас харна.
 
-Хэрэв та **Docker ашиглахыг хүсвэл**, дээрх README-д байгаа **А. Docker ашиглах** хэсгийг дарааллаар нь дагахад л болно. Товчхон:
-
-1. Docker + Docker Compose суулгах (OS-оос хамаарч өгөгдсөн команд)
-2. Shapefile-г `backend/shapefiles/` руу хуулах
-3. `mongolia_road_network` хавтаст `docker compose up -d`
-4. Хөтөч дээр `http://localhost:3000` нээх
-
-Хэрэв та **Maven + Node.js** ашиглахыг хүсвэл **Б. Уламжлалт арга** хэсгийг дагана уу.
+Startup нь JVM, дискний cache, CPU болон host-ийн ачааллаас хамаарна. Тайланд Spring startup, process-to-TCP, анхны route response хугацааг тусад нь хэмжсэн; `<2s`-ийг бүх cold boot-д баталгаажуулсан гэж үзэхгүй.

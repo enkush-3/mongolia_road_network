@@ -1,0 +1,731 @@
+{
+  "startup_ms": 23792,
+  "startup_measurement": "Spring Boot Started log from PID 50989, JVM -Xms256m -Xmx1536m; same host",
+  "raw_bytes": 62771047,
+  "counts": [],
+  "heap_after_full_gc": "50989:\n garbage-first heap   total 1572864K, used 1297859K [0x00000000a0000000, 0x0000000100000000)\n  region size 1024K, 1 young (1024K), 0 survivors (0K)\n Metaspace       used 43718K, committed 44224K, reserved 1114112K\n  class space    used 5016K, committed 5248K, reserved 1048576K\n",
+  "routes": [
+    {
+      "mode": "all",
+      "sample": 0,
+      "wall_ms": 161.837,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1243.1,
+          "total_time": 111.9,
+          "execution_time_ms": 4.4,
+          "node_count": 40
+        },
+        "astar": {
+          "total_distance": 1243.1,
+          "total_time": 111.9,
+          "execution_time_ms": 1.42,
+          "node_count": 40
+        },
+        "bfs": {
+          "total_distance": 1287.1,
+          "total_time": 115.9,
+          "execution_time_ms": 2.66,
+          "node_count": 36
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "all",
+      "sample": 1,
+      "wall_ms": 121.008,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1243.1,
+          "total_time": 111.9,
+          "execution_time_ms": 3.34,
+          "node_count": 40
+        },
+        "astar": {
+          "total_distance": 1243.1,
+          "total_time": 111.9,
+          "execution_time_ms": 0.89,
+          "node_count": 40
+        },
+        "bfs": {
+          "total_distance": 1287.1,
+          "total_time": 115.9,
+          "execution_time_ms": 3.01,
+          "node_count": 36
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "all",
+      "sample": 2,
+      "wall_ms": 123.037,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1243.1,
+          "total_time": 111.9,
+          "execution_time_ms": 4.45,
+          "node_count": 40
+        },
+        "astar": {
+          "total_distance": 1243.1,
+          "total_time": 111.9,
+          "execution_time_ms": 0.68,
+          "node_count": 40
+        },
+        "bfs": {
+          "total_distance": 1287.1,
+          "total_time": 115.9,
+          "execution_time_ms": 2.11,
+          "node_count": 36
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "all",
+      "sample": 3,
+      "wall_ms": 139.135,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1243.1,
+          "total_time": 111.9,
+          "execution_time_ms": 3.87,
+          "node_count": 40
+        },
+        "astar": {
+          "total_distance": 1243.1,
+          "total_time": 111.9,
+          "execution_time_ms": 0.78,
+          "node_count": 40
+        },
+        "bfs": {
+          "total_distance": 1287.1,
+          "total_time": 115.9,
+          "execution_time_ms": 2.21,
+          "node_count": 36
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "walking",
+      "sample": 0,
+      "wall_ms": 113.7,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1243.1,
+          "total_time": 894.3,
+          "execution_time_ms": 5.43,
+          "node_count": 40
+        },
+        "astar": {
+          "total_distance": 1243.1,
+          "total_time": 894.3,
+          "execution_time_ms": 0.92,
+          "node_count": 40
+        },
+        "bfs": {
+          "total_distance": 1287.1,
+          "total_time": 926.0,
+          "execution_time_ms": 4.02,
+          "node_count": 36
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "walking",
+      "sample": 1,
+      "wall_ms": 114.498,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1243.1,
+          "total_time": 894.3,
+          "execution_time_ms": 4.23,
+          "node_count": 40
+        },
+        "astar": {
+          "total_distance": 1243.1,
+          "total_time": 894.3,
+          "execution_time_ms": 0.97,
+          "node_count": 40
+        },
+        "bfs": {
+          "total_distance": 1287.1,
+          "total_time": 926.0,
+          "execution_time_ms": 3.15,
+          "node_count": 36
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "walking",
+      "sample": 2,
+      "wall_ms": 113.476,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1243.1,
+          "total_time": 894.3,
+          "execution_time_ms": 5.78,
+          "node_count": 40
+        },
+        "astar": {
+          "total_distance": 1243.1,
+          "total_time": 894.3,
+          "execution_time_ms": 0.8,
+          "node_count": 40
+        },
+        "bfs": {
+          "total_distance": 1287.1,
+          "total_time": 926.0,
+          "execution_time_ms": 3.77,
+          "node_count": 36
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "walking",
+      "sample": 3,
+      "wall_ms": 122.779,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1243.1,
+          "total_time": 894.3,
+          "execution_time_ms": 5.61,
+          "node_count": 40
+        },
+        "astar": {
+          "total_distance": 1243.1,
+          "total_time": 894.3,
+          "execution_time_ms": 1.03,
+          "node_count": 40
+        },
+        "bfs": {
+          "total_distance": 1287.1,
+          "total_time": 926.0,
+          "execution_time_ms": 3.22,
+          "node_count": 36
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "cycling",
+      "sample": 0,
+      "wall_ms": 125.375,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1685.6,
+          "total_time": 404.2,
+          "execution_time_ms": 7.19,
+          "node_count": 47
+        },
+        "astar": {
+          "total_distance": 1685.6,
+          "total_time": 404.2,
+          "execution_time_ms": 5.77,
+          "node_count": 47
+        },
+        "bfs": {
+          "total_distance": 1685.6,
+          "total_time": 404.2,
+          "execution_time_ms": 6.35,
+          "node_count": 47
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "cycling",
+      "sample": 1,
+      "wall_ms": 124.978,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1685.6,
+          "total_time": 404.2,
+          "execution_time_ms": 6.08,
+          "node_count": 47
+        },
+        "astar": {
+          "total_distance": 1685.6,
+          "total_time": 404.2,
+          "execution_time_ms": 2.18,
+          "node_count": 47
+        },
+        "bfs": {
+          "total_distance": 1685.6,
+          "total_time": 404.2,
+          "execution_time_ms": 4.02,
+          "node_count": 47
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "cycling",
+      "sample": 2,
+      "wall_ms": 126.993,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1685.6,
+          "total_time": 404.2,
+          "execution_time_ms": 5.88,
+          "node_count": 47
+        },
+        "astar": {
+          "total_distance": 1685.6,
+          "total_time": 404.2,
+          "execution_time_ms": 2.26,
+          "node_count": 47
+        },
+        "bfs": {
+          "total_distance": 1685.6,
+          "total_time": 404.2,
+          "execution_time_ms": 4.29,
+          "node_count": 47
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "cycling",
+      "sample": 3,
+      "wall_ms": 125.156,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1685.6,
+          "total_time": 404.2,
+          "execution_time_ms": 7.18,
+          "node_count": 47
+        },
+        "astar": {
+          "total_distance": 1685.6,
+          "total_time": 404.2,
+          "execution_time_ms": 2.37,
+          "node_count": 47
+        },
+        "bfs": {
+          "total_distance": 1685.6,
+          "total_time": 404.2,
+          "execution_time_ms": 4.07,
+          "node_count": 47
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "transit",
+      "sample": 0,
+      "wall_ms": 147.672,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1685.6,
+          "total_time": 242.9,
+          "execution_time_ms": 12.33,
+          "node_count": 47
+        },
+        "astar": {
+          "total_distance": 1685.6,
+          "total_time": 242.9,
+          "execution_time_ms": 2.14,
+          "node_count": 47
+        },
+        "bfs": {
+          "total_distance": 1685.6,
+          "total_time": 242.9,
+          "execution_time_ms": 4.08,
+          "node_count": 47
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "transit",
+      "sample": 1,
+      "wall_ms": 153.83,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1685.6,
+          "total_time": 242.9,
+          "execution_time_ms": 6.04,
+          "node_count": 47
+        },
+        "astar": {
+          "total_distance": 1685.6,
+          "total_time": 242.9,
+          "execution_time_ms": 9.32,
+          "node_count": 47
+        },
+        "bfs": {
+          "total_distance": 1685.6,
+          "total_time": 242.9,
+          "execution_time_ms": 16.47,
+          "node_count": 47
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "transit",
+      "sample": 2,
+      "wall_ms": 172.383,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1685.6,
+          "total_time": 242.9,
+          "execution_time_ms": 11.46,
+          "node_count": 47
+        },
+        "astar": {
+          "total_distance": 1685.6,
+          "total_time": 242.9,
+          "execution_time_ms": 2.22,
+          "node_count": 47
+        },
+        "bfs": {
+          "total_distance": 1685.6,
+          "total_time": 242.9,
+          "execution_time_ms": 8.84,
+          "node_count": 47
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "transit",
+      "sample": 3,
+      "wall_ms": 183.724,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1685.6,
+          "total_time": 242.9,
+          "execution_time_ms": 17.28,
+          "node_count": 47
+        },
+        "astar": {
+          "total_distance": 1685.6,
+          "total_time": 242.9,
+          "execution_time_ms": 2.14,
+          "node_count": 47
+        },
+        "bfs": {
+          "total_distance": 1685.6,
+          "total_time": 242.9,
+          "execution_time_ms": 7.19,
+          "node_count": 47
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "driving",
+      "sample": 0,
+      "wall_ms": 159.457,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1685.6,
+          "total_time": 151.7,
+          "execution_time_ms": 6.43,
+          "node_count": 47
+        },
+        "astar": {
+          "total_distance": 1685.6,
+          "total_time": 151.7,
+          "execution_time_ms": 1.7,
+          "node_count": 47
+        },
+        "bfs": {
+          "total_distance": 1685.6,
+          "total_time": 151.7,
+          "execution_time_ms": 4.18,
+          "node_count": 47
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "driving",
+      "sample": 1,
+      "wall_ms": 182.873,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1685.6,
+          "total_time": 151.7,
+          "execution_time_ms": 47.73,
+          "node_count": 47
+        },
+        "astar": {
+          "total_distance": 1685.6,
+          "total_time": 151.7,
+          "execution_time_ms": 1.75,
+          "node_count": 47
+        },
+        "bfs": {
+          "total_distance": 1685.6,
+          "total_time": 151.7,
+          "execution_time_ms": 47.27,
+          "node_count": 47
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "driving",
+      "sample": 2,
+      "wall_ms": 124.101,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1685.6,
+          "total_time": 151.7,
+          "execution_time_ms": 5.73,
+          "node_count": 47
+        },
+        "astar": {
+          "total_distance": 1685.6,
+          "total_time": 151.7,
+          "execution_time_ms": 1.8,
+          "node_count": 47
+        },
+        "bfs": {
+          "total_distance": 1685.6,
+          "total_time": 151.7,
+          "execution_time_ms": 4.34,
+          "node_count": 47
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    },
+    {
+      "mode": "driving",
+      "sample": 3,
+      "wall_ms": 104.01,
+      "algorithms": {
+        "dijkstra": {
+          "total_distance": 1685.6,
+          "total_time": 151.7,
+          "execution_time_ms": 5.66,
+          "node_count": 47
+        },
+        "astar": {
+          "total_distance": 1685.6,
+          "total_time": 151.7,
+          "execution_time_ms": 2.12,
+          "node_count": 47
+        },
+        "bfs": {
+          "total_distance": 1685.6,
+          "total_time": 151.7,
+          "execution_time_ms": 3.38,
+          "node_count": 47
+        }
+      },
+      "schema": [
+        "dijkstra",
+        "astar",
+        "bfs",
+        "path",
+        "total_distance",
+        "distance",
+        "execution_time_ms",
+        "total_time",
+        "time"
+      ]
+    }
+  ],
+  "original_nodes": 1934136,
+  "original_directed_edges": 3973537
+}

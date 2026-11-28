@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "check": "real Compare All through the Vite path proxy",
+      "distance": 4173.5
+    },
+    {
+      "check": "visibility toggles redraw polylines"
+    },
+    {
+      "check": "actual Leaflet marker drag clears both cards and map routes"
+    },
+    {
+      "check": "manual coordinates, swap, clear A and geolocation preserve independent endpoints"
+    },
+    {
+      "check": "Clear aborts an in-flight request and late HTTP response stays hidden"
+    },
+    {
+      "check": "working filters only and minimum speed wording"
+    },
+    {
+      "check": "responsive map, drawer and five mode buttons",
+      "viewport": [
+        320,
+        568
+      ]
+    },
+    {
+      "check": "responsive map, drawer and five mode buttons",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    {
+      "check": "responsive map, drawer and five mode buttons",
+      "viewport": [
+        767,
+        1024
+      ]
+    },
+    {
+      "check": "responsive map, drawer and five mode buttons",
+      "viewport": [
+        768,
+        1024
+      ]
+    },
+    {
+      "check": "responsive map, drawer and five mode buttons",
+      "viewport": [
+        1440,
+        1000
+      ]
+    },
+    {
+      "check": "responsive map, drawer and five mode buttons",
+      "viewport": [
+        844,
+        390
+      ]
+    }
+  ],
+  "errors": [],
+  "status": "passed"
+}

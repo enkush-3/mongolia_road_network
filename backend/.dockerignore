@@ -1,0 +1,8 @@
+target/
+shapefiles/
+data/*
+!data/road_graph.bin.gz
+src/main/resources/data/
+docs/
+.git/
+*.log

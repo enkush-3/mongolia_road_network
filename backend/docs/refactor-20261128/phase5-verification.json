@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-28",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "node": "v24.22.3",
+  "pnpm": "11.2.2",
+  "backend": {
+    "command": "mvn clean test",
+    "tests": 57,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend_install": {
+    "command": "pnpm install --frozen-lockfile",
+    "status": "passed"
+  },
+  "frontend": {
+    "frontend-lint": {
+      "errors": 0,
+      "warnings": 0,
+      "output": "$ eslint . --max-warnings 0"
+    },
+    "frontend-build": {
+      "errors": 0,
+      "warnings": 0,
+      "output": "$ tsc -b && vite build\nvite v8.0.14 building client environment for production...\n\ntransforming...\u2713 2170 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                             0.79 kB \u2502 gzip:   0.38 kB\ndist/assets/leaflet-vh-t_kPv.css           15.09 kB \u2502 gzip:   6.36 kB\ndist/assets/index-BkzmY-EP.css             19.41 kB \u2502 gzip:   4.15 kB\ndist/assets/rolldown-runtime-Bh1tDfsg.js    0.56 kB \u2502 gzip:   0.36 kB\ndist/assets/index-B1HllNRk.js              53.09 kB \u2502 gzip:  18.11 kB\ndist/assets/leaflet-CYG0sltI.js           148.82 kB \u2502 gzip:  43.39 kB\ndist/assets/react-37-CftYr.js             377.55 kB \u2502 gzip: 116.46 kB\n\n\u2713 built in 1.56s"
+    }
+  },
+  "frontend_unit_tests": {
+    "passed": 23
+  },
+  "browser_regression_tests": {
+    "passed": 8
+  },
+  "production_browser": {
+    "status": "passed",
+    "url": "http://localhost:4173",
+    "route_distance": 4173.5,
+    "polylines": 6,
+    "controls": [
+      "zoom",
+      "layer selector"
+    ],
+    "errors": []
+  },
+  "workflow_actionlint": "passed",
+  "docker_compose_config": "passed",
+  "git_diff_check": "passed",
+  "remote_ci_run": "not triggered",
+  "file_change_counts": {
+    "deleted": 21,
+    "moved": 9,
+    "created": 44,
+    "modified": 19
+  },
+  "running_frontend": "http://localhost:5173",
+  "running_backend": "http://localhost:5000",
+  "docker_image_build": "not run: Docker daemon unavailable"
+}

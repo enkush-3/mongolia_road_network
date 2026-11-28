@@ -1,0 +1,11 @@
+{
+  "CompactRoadGraph": true,
+  "SpatialGridIndex": true,
+  "SearchWorkspacePool": true,
+  "SearchWorkspace": true,
+  "SearchProblem": true,
+  "Algorithm": true,
+  "AStarAlgorithm": true,
+  "DijkstraAlgorithm": true,
+  "BreadthFirstSearchAlgorithm": true
+}
