@@ -39,6 +39,7 @@ export default function RoutingPanel({ routing, onClose }: { routing: RoutingMod
                 </section>
                 <EndpointFields routing={routing} />
                 <TravelModeSelector value={routing.filters.mode} onChange={mode => routing.setFilters({ ...routing.filters, mode })} />
+                {routing.filters.mode === 'transit' && <p className="route-note">Автобусны бодит чиглэл, буудал, хуваарь тооцохгүй.</p>}
                 <section className="sidebar-card">
                     <div className="card-header"><Layers className="card-icon" size={16} strokeWidth={1.75} aria-hidden="true" /><h2 className="card-title" id="algorithm-heading">Алгоритмын сонголт</h2></div>
                     <div className="algo-grid" role="group" aria-labelledby="algorithm-heading">{ALGORITHMS.map(({ key, label, badge }) =>

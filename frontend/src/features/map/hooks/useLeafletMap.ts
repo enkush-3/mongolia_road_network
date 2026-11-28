@@ -109,13 +109,17 @@ export function useLeafletMap({ center, points, onPointsChange, activeTarget, re
 
     useEffect(() => {
         if (!paths.current || !map.current) return;
-        drawRoutes(paths.current, results);
+        const redraw = () => { if (paths.current && map.current) drawRoutes(paths.current, results, map.current); };
+        redraw();
+        const instance = map.current;
+        instance.on('zoomend', redraw);
         const entries = Object.entries(results);
         const signature = JSON.stringify(entries.map(([key, result]) => [key, result.path]));
         const allPoints = entries.flatMap(([, result]) => result.path);
         if (allPoints.length && signature !== lastFit.current)
             map.current.fitBounds(L.latLngBounds(allPoints), { ...fitPadding(), maxZoom: 16 });
         lastFit.current = signature;
+        return () => { instance.off('zoomend', redraw); };
     }, [results, center, fitPadding]);
 
     return {

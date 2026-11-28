@@ -8,4 +8,11 @@ public record RouteResult(
     double distance,
     double duration,
     double computeMs,
-    int visitedNodes) {}
+    int visitedNodes,
+    List<RouteSegment> segments,
+    double startGap,
+    double endGap) {
+  public RouteResult(List<PathResponse> path, double distance, double duration, double computeMs, int visitedNodes) {
+    this(path, distance, duration, computeMs, visitedNodes, List.of(), 0, 0);
+  }
+}

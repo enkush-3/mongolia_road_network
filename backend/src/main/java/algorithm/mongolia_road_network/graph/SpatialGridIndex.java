@@ -91,7 +91,6 @@ public final class SpatialGridIndex {
   public Snap nearest(double latitude, double longitude, RouteFilter filter, boolean source) {
     if (filter != null && filter.unrestricted) filter = null;
     int ref = search(latitude, longitude, filter, source);
-    if (ref == Integer.MIN_VALUE && filter != null) ref = search(latitude, longitude, null, source);
     return ref == Integer.MIN_VALUE
         ? null
         : ref >= 0 ? Snap.node(graph, ref) : Snap.geometry(graph, -ref - 1);

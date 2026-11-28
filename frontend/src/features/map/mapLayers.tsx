@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Layers, Map, Minus, Moon, Plus, Satellite, X } from "lucide-react";
 import { ALGO_STYLES, formatDuration } from "../routing/constants";
 import type { AlgorithmKey, RoutingResults } from "../routing/types";
+import { offsetPath, ROUTE_LANES, sharedEdges } from './routeGeometry';
 
 export function createPinIcon(type: "start" | "end") {
     const isStart = type === "start";
@@ -87,25 +88,33 @@ export function initializeBaseLayers(map: L.Map) {
     });
 }
 
-export function drawRoutes(layer: L.LayerGroup, results: RoutingResults) {
+export function drawRoutes(layer: L.LayerGroup, results: RoutingResults, map: L.Map) {
     layer.clearLayers();
     const entries = (Object.entries(results) as [AlgorithmKey, NonNullable<RoutingResults[AlgorithmKey]>][])
         .sort(([a], [b]) => ALGO_STYLES[a].zIndexOffset - ALGO_STYLES[b].zIndexOffset);
+    const shared = sharedEdges(entries.map(([key, result]) => ({ key, path: result.path })));
     for (const [key, result] of entries) {
         if (result.path.length < 2) continue;
         const style = ALGO_STYLES[key];
-        L.polyline(result.path, { color: style.color, weight: style.weight + 5, opacity: .28, lineCap: 'round', lineJoin: 'round' }).addTo(layer);
-        const line = L.polyline(result.path, { color: style.color, weight: style.weight, opacity: .95, dashArray: style.dashArray, lineCap: 'round', lineJoin: 'round' });
-        const distance = (result.distance / 1000).toFixed(2);
-        line.bindPopup(`<div class="map-popup-card">
-            <div class="popup-header" style="border-left:4px solid ${style.color}"><strong>${style.label}</strong> маршрут</div>
-            <div class="popup-grid">
-                <div><span>Зай:</span> <b>${distance} км</b></div>
-                <div><span>Хугацаа:</span> <b>${formatDuration(result.time)}</b></div>
-                <div><span>Бодолт:</span> <b>${result.executionTimeMs ?? '—'} ms</b></div>
-                <div><span>Оройн тоо:</span> <b>${result.nodeCount ?? result.path.length}</b></div>
-            </div></div>`, { className: 'custom-leaflet-popup' });
-        line.bindTooltip(`<b>${style.label}</b> маршрут (${distance} км)`, { sticky: true, direction: 'top', className: 'custom-leaflet-tooltip' });
-        line.addTo(layer);
+        const legs = result.segments?.length ? result.segments : [{ mode: 'all', path: result.path, mapped: true }];
+        for (const leg of legs) {
+            const walking = leg.mode === 'walking' || leg.mode === 'connector';
+            const path = offsetPath(leg.path, ROUTE_LANES[key], shared,
+                p => map.latLngToLayerPoint(p), p => { const ll = map.layerPointToLatLng(L.point(p.x, p.y)); return [ll.lat, ll.lng]; });
+            const line = L.polyline(path, { color: style.color, weight: style.weight, opacity: .95,
+                dashArray: leg.mode === 'connector' ? '2 7' : walking ? '7 6' : undefined, lineCap: 'round', lineJoin: 'round',
+                className: `route-line route-algo-${key} route-mode-${leg.mode}` });
+            const distance = (result.distance / 1000).toFixed(2);
+            line.bindPopup(`<div class="map-popup-card">
+                <div class="popup-header" style="border-left:4px solid ${style.color}"><strong>${style.label}</strong> · ${walking ? (leg.mapped ? 'Явган хэсэг' : 'Цэгтэй ойролцоо холболт') : 'Үндсэн зам'}</div>
+                <div class="popup-grid">
+                    <div><span>Зай:</span> <b>${distance} км</b></div>
+                    <div><span>Хугацаа:</span> <b>${formatDuration(result.time)}</b></div>
+                    <div><span>Бодолт:</span> <b>${result.executionTimeMs ?? '—'} ms</b></div>
+                    <div><span>Оройн тоо:</span> <b>${result.nodeCount ?? result.path.length}</b></div>
+                </div></div>`, { className: 'custom-leaflet-popup' });
+            line.bindTooltip(`<b>${style.label}</b> маршрут (${distance} км)`, { sticky: true, direction: 'top', className: 'custom-leaflet-tooltip' });
+            line.addTo(layer);
+        }
     }
 }

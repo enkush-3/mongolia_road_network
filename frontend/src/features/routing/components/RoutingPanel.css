@@ -323,3 +323,9 @@
 .fclass-category { margin-bottom: 8px; }
 .manual-error { color: #FECACA; font-size: 12px; }
 .preset-name, .preset-desc { display: block; }
+
+.route-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #cbd5e1; }
+.legend-solid, .legend-walk { width: 25px; border-top: 3px solid #a5b4fc; }
+.legend-walk { border-top-style: dashed; }
+.route-note, .route-gap { margin: 8px 0; font-size: 12px; line-height: 1.5; color: #94a3b8; }
+.route-gap { color: #fbbf24; }

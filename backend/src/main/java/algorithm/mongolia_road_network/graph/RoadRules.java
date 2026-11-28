@@ -94,8 +94,8 @@ public final class RoadRules {
     if (id < 0 || id >= CLASSES.length) return 0;
     String c = CLASSES[id];
     int mask = 0;
-    if (id <= 20) mask |= CAR;
-    if (id >= 2 && !c.equals("pedestrian") && !c.equals("footway") && !c.equals("steps"))
+    if (id <= 20 && id != 14) mask |= CAR;
+    if (id >= 4 && id != 14 && !c.equals("pedestrian") && !c.equals("footway") && !c.equals("steps"))
       mask |= BIKE;
     if (pedestrianClass(id)) mask |= WALK;
     if (id <= 13) mask |= TRANSIT;
@@ -108,7 +108,16 @@ public final class RoadRules {
   }
 
   public static boolean ignoresOneway(int id) {
-    return id == 13 || id >= 21;
+    return pedestrianClass(id);
+  }
+
+  public static int directions(int classId, String value) {
+    if (ignoresOneway(classId)) return 3;
+    return switch (value == null ? "" : value.trim().toLowerCase(Locale.ROOT)) {
+      case "f", "yes", "true", "1" -> 1;
+      case "t", "-1", "reverse" -> 2;
+      default -> 3;
+    };
   }
 
   public static int mode(String mode) {

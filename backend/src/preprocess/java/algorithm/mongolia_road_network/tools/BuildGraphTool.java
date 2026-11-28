@@ -34,7 +34,7 @@ public final class BuildGraphTool {
           if (features % 25000 == 0) System.out.println("Read " + features + " features");
           String cls = lower(f, "fclass"), access = lower(f, "access");
           int classId = RoadRules.classId(cls);
-          if (classId < 0 || "no".equals(access) || "private".equals(access)) continue;
+          if (classId < 0 || RoadRules.modeMask(classId) == 0 || "no".equals(access) || "private".equals(access)) continue;
           Geometry raw = (Geometry) f.getDefaultGeometry();
           if (raw == null) continue;
           Geometry geometry = transform.isIdentity() ? raw : JTS.transform(raw, transform);
@@ -53,15 +53,7 @@ public final class BuildGraphTool {
                   builder.surface(lower(f, "surface")),
                   builder.access(access));
           String one = lower(f, "oneway");
-          one = one == null ? "" : one.trim();
-          int dirs =
-              RoadRules.ignoresOneway(classId)
-                  ? 3
-                  : switch (one) {
-                    case "f", "yes", "true", "1" -> 1;
-                    case "t" -> 2;
-                    default -> 3;
-                  };
+          int dirs = RoadRules.directions(classId, one);
           for (int part = 0; part < geometry.getNumGeometries(); part++)
             if (geometry.getGeometryN(part) instanceof LineString line) {
               Coordinate[] c = line.getCoordinates();

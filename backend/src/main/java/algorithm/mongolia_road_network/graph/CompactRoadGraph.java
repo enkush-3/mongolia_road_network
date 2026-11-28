@@ -204,8 +204,9 @@ public final class CompactRoadGraph {
   }
 
   public boolean eligibleNode(int node, RouteFilter filter, boolean source) {
-    for (int e = head[node]; e < head[node + 1]; e++) if (filter.accepts(this, e)) return true;
-    if (!source)
+    if (source) {
+      for (int e = head[node]; e < head[node + 1]; e++) if (filter.accepts(this, e)) return true;
+    } else
       for (int i = incomingHead[node]; i < incomingHead[node + 1]; i++)
         if (filter.accepts(this, incomingEdge[i])) return true;
     return false;

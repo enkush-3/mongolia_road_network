@@ -10,10 +10,10 @@ export const ALGORITHMS = [
     { key: 'bfs', label: 'BFS', badge: 'Энгийн' },
 ] as const;
 export const ALGO_STYLES = {
-    dijkstra: { color: '#10b981', label: 'Dijkstra', weight: 6, zIndexOffset: 10, dashArray: undefined },
-    astar: { color: '#6366f1', label: 'A*', weight: 3.5, zIndexOffset: 20, dashArray: undefined },
-    bfs: { color: '#f59e0b', label: 'BFS', weight: 3, dashArray: '6, 6', zIndexOffset: 15 },
-} satisfies Record<AlgorithmKey, { color: string; label: string; weight: number; zIndexOffset: number; dashArray?: string }>;
+    dijkstra: { color: '#10b981', label: 'Dijkstra', weight: 3.5, zIndexOffset: 10 },
+    astar: { color: '#6366f1', label: 'A*', weight: 3.5, zIndexOffset: 20 },
+    bfs: { color: '#f59e0b', label: 'BFS', weight: 3.5, zIndexOffset: 15 },
+} satisfies Record<AlgorithmKey, { color: string; label: string; weight: number; zIndexOffset: number }>;
 export const TRAVEL_MODES = [
     { key: 'all', icon: Globe2, label: 'Бүгд', desc: 'Авто болон бүх төрлийн замууд' },
     { key: 'walking', icon: Footprints, label: 'Явган', desc: 'Зөвхөн явган зам, явган бүс, жим, шат; холболтгүй бол маршрут олдохгүй' },

@@ -55,14 +55,32 @@ public final class RoutingEngine {
         nodes[i] = at;
       }
       List<PathResponse> coordinates = new ArrayList<>();
+      List<RouteSegment> segments = new ArrayList<>();
       append(coordinates, startLat, startLon);
       append(coordinates, start.latE6() * 1e-6, start.lonE6() * 1e-6);
+      double startGap = RoadRules.distance(startLat, startLon, start.latE6() * 1e-6, start.lonE6() * 1e-6);
+      segment(segments, "connector", coordinates, 0, coordinates.size() - 1, startGap);
+      String legMode = null;
+      int legStart = coordinates.size() - 1;
+      double legDistance = 0;
       double distance =
           RoadRules.distance(startLat, startLon, start.latE6() * 1e-6, start.lonE6() * 1e-6)
               + RoadRules.distance(endLat, endLon, end.latE6() * 1e-6, end.lonE6() * 1e-6);
       for (int i = 0; i < count; i++) {
         int u = nodes[i], v = nodes[i + 1], e = edges[i];
-        distance += p.transitionDistance(u, v, e);
+        double cost = p.transitionDistance(u, v, e);
+        distance += cost;
+        if (e >= 0 && cost > 0) {
+          String kind = filter.mode == RoadRules.WALK || filter.mode == RoadRules.ALL && RoadRules.pedestrianClass(graph.edgeClass(e))
+              ? "walking" : modeName(filter.mode);
+          if (!kind.equals(legMode)) {
+            segment(segments, legMode, coordinates, legStart, coordinates.size() - 1, legDistance);
+            legMode = kind;
+            legStart = coordinates.size() - 1;
+            legDistance = 0;
+          }
+          legDistance += cost;
+        }
         if (e < 0) {
           if (v < graph.nodeCount()) appendNode(coordinates, v);
           continue;
@@ -74,17 +92,107 @@ public final class RoutingEngine {
           append(coordinates, graph.geometryLat(j) * 1e-6, graph.geometryLon(j) * 1e-6);
         if (v < graph.nodeCount()) appendNode(coordinates, v);
       }
+      segment(segments, legMode, coordinates, legStart, coordinates.size() - 1, legDistance);
+      int endStart = coordinates.size() - 1;
       append(coordinates, endLat, endLon);
+      double endGap = RoadRules.distance(endLat, endLon, end.latE6() * 1e-6, end.lonE6() * 1e-6);
+      segment(segments, "connector", coordinates, endStart, coordinates.size() - 1, endGap);
       double rounded = Math.round(distance * 10) / 10.0;
       return new RouteResult(
           coordinates,
           rounded,
-          Math.round(rounded / RoadRules.speedMps(filter.mode) * 10) / 10.0,
+          Math.round(segments.stream().mapToDouble(RouteSegment::duration).sum() * 10) / 10.0,
           Math.round(ms * 100) / 100.0,
-          Math.max(0, w.visitedCount - 2)); // exclude the two synthetic endpoint vertices
+          Math.max(0, w.visitedCount - 2), segments, 0, 0); // exclude synthetic vertices
     } finally {
       pool.release(w);
     }
+  }
+
+  public static String modeName(int mode) {
+    return switch (mode) {
+      case RoadRules.WALK -> "walking";
+      case RoadRules.BIKE -> "cycling";
+      case RoadRules.CAR -> "driving";
+      case RoadRules.TRANSIT -> "transit";
+      default -> "all";
+    };
+  }
+
+  private static void segment(List<RouteSegment> result, String mode, List<PathResponse> points, int from, int to, double distance) {
+    if (mode == null || to <= from || distance <= 0) return;
+    int speedMode = switch (mode) {
+      case "walking", "connector" -> RoadRules.WALK;
+      case "cycling" -> RoadRules.BIKE;
+      case "transit" -> RoadRules.TRANSIT;
+      default -> RoadRules.CAR;
+    };
+    result.add(new RouteSegment(mode, List.copyOf(points.subList(from, to + 1)), distance,
+        distance / RoadRules.speedMps(speedMode), !mode.equals("connector")));
+  }
+
+  /** Nearest transfer by pedestrian network distance, not a straight line across roads. */
+  public Snap nearestTransfer(Snap pedestrian, RouteFilter vehicle, boolean boarding, BitSet vehicleReachable) {
+    if (pedestrian == null) return null;
+    RouteFilter walk = new RouteFilter("walking", null, null, null, null, null, null);
+    SearchProblem p = new SearchProblem(graph, walk, pedestrian, pedestrian);
+    SearchWorkspace w = pool.acquire();
+    try {
+      w.begin();
+      seed(w, boarding ? p.startA : p.endA, boarding ? p.startCostA : p.endCostA);
+      seed(w, boarding ? p.startB : p.endB, boarding ? p.startCostB : p.endCostB);
+      while (!w.empty()) {
+        int u = w.pop();
+        w.settle(u);
+        if (vehicleReachable.get(u) && graph.eligibleNode(u, vehicle, boarding)) return Snap.node(graph, u);
+        int first = boarding ? graph.firstEdge(u) : graph.incomingHead[u];
+        int last = boarding ? graph.endEdge(u) : graph.incomingHead[u + 1];
+        for (int i = first; i < last; i++) {
+          int e = boarding ? i : graph.incomingEdge[i];
+          if (!walk.accepts(graph, e)) continue;
+          int v = boarding ? graph.edgeTo(e) : graph.edgeFrom(e);
+          if (!w.closed(v)) seed(w, v, w.dist[u] + graph.edgeDistance(e));
+        }
+      }
+      return null;
+    } finally {
+      pool.release(w);
+    }
+  }
+
+  /** Small request-local bitset; traversal borrows the same bounded workspace pool. */
+  public BitSet reachable(Snap endpoint, RouteFilter filter, boolean forward) {
+    SearchProblem p = new SearchProblem(graph, filter, endpoint, endpoint);
+    BitSet reached = new BitSet(graph.nodeCount());
+    SearchWorkspace w = pool.acquire();
+    try {
+      w.begin();
+      int a = forward ? p.startA : p.endA, b = forward ? p.startB : p.endB;
+      for (int node : new int[] {a, b}) if (node >= 0 && !reached.get(node)) {
+        reached.set(node); w.enqueue(node);
+      }
+      while (!w.empty()) {
+        int u = w.dequeue();
+        int first = forward ? graph.firstEdge(u) : graph.incomingHead[u];
+        int last = forward ? graph.endEdge(u) : graph.incomingHead[u + 1];
+        for (int i = first; i < last; i++) {
+          int e = forward ? i : graph.incomingEdge[i];
+          if (!filter.accepts(graph, e)) continue;
+          int v = forward ? graph.edgeTo(e) : graph.edgeFrom(e);
+          if (!reached.get(v)) { reached.set(v); w.enqueue(v); }
+        }
+      }
+      return reached;
+    } finally {
+      pool.release(w);
+    }
+  }
+
+  private static void seed(SearchWorkspace w, int node, double cost) {
+    if (node < 0 || w.seen(node) && cost >= w.dist[node]) return;
+    if (!w.seen(node)) w.discover(node);
+    w.dist[node] = (float) cost;
+    w.offer(node, (float) cost);
   }
 
   private void appendNode(List<PathResponse> coords, int node) {

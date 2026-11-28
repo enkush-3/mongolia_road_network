@@ -14,9 +14,12 @@ test('real routes, visibility, marker dragging, independent endpoints and Clear'
     await page.getByRole('button', { name: 'Зам тооцоолох', exact: true }).click();
     const data = await (await response).json();
     expect(Math.abs(data.astar.distance - data.dijkstra.distance)).toBeLessThanOrEqual(1);
-    await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(6);
+    await expect(page.locator('.route-algo-astar')).not.toHaveCount(0);
+    await expect(page.locator('.route-algo-dijkstra')).not.toHaveCount(0);
+    await expect(page.locator('.route-algo-bfs')).not.toHaveCount(0);
     const toggle = page.getByRole('checkbox', { name: 'A* маршрутыг газрын зураг дээр харуулах', exact: true });
-    await toggle.uncheck(); await expect(page.locator('.leaflet-overlay-pane path')).toHaveCount(4);
+    await toggle.uncheck(); await expect(page.locator('.route-algo-astar')).toHaveCount(0);
+    await expect(page.locator('.route-algo-dijkstra')).not.toHaveCount(0);
     await toggle.check();
 
     const marker = page.locator('.custom-pin-marker.pin-start');

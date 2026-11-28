@@ -3,6 +3,14 @@ import { findPath, normalizeResults } from './routingApi';
 import { DEFAULT_FILTERS } from '../constants';
 
 describe('routing HTTP contract', () => {
+    it('preserves walking legs and remaining endpoint gaps', () => {
+        const result=normalizeResults({astar:{path:[[1,2],[3,4]],distance:200,start_gap_m:3,end_gap_m:10,
+            segments:[{mode:'driving',path:[[1,2],[2,3]],distance:100,duration:9,mapped:true},
+                {mode:'walking',path:[[2,3],[3,4]],distance:100,duration:72,mapped:true}]}},['astar']);
+        expect(result.astar?.segments?.map(leg=>leg.mode)).toEqual(['driving','walking']);
+        expect(result.astar?.segments?.[1].time).toBe(72);
+        expect(result.astar?.endGap).toBe(10);
+    });
     it('uses the dev proxy, canonical minimum speed and caller abort signal', async () => {
         const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify({ astar: { path: [[1, 2], [3, 4]], distance: 100 } })));
         vi.stubGlobal('fetch', fetch);

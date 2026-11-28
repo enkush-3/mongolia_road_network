@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-28",
+  "backend_tests": {
+    "tests": 67,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "frontend_tests": 30,
+  "lint": "0 errors, 0 warnings",
+  "build": "passed, 0 warnings",
+  "dataset": {
+    "nodes": 184214,
+    "directed_edges": 487002,
+    "original_nodes": 1930247,
+    "original_directed_edges": 3965570,
+    "bytes": 20445829,
+    "sha256": "35c90fc1b4dc75b1d144a1feaab8c15608de768654c618b101b021e6b3622a94"
+  },
+  "memory_method": "systemd user services with kernel cgroup-v2 MemoryMax, MemorySwapMax=0; not a Docker image test",
+  "memory": [
+    {
+      "limit_mib": 512,
+      "xmx_mib": 256,
+      "tcp_ready_ms": 726.78,
+      "first_route_ready_ms": 766.457,
+      "full_api_matrix": true,
+      "heap_after_gc_mib": 91.96,
+      "cgroup_peak_mib": 185.36
+    },
+    {
+      "limit_mib": 256,
+      "xmx_mib": 160,
+      "tcp_ready_ms": 725.22,
+      "first_route_ready_ms": 761.641,
+      "full_api_matrix": true,
+      "heap_after_gc_mib": 92.01,
+      "cgroup_peak_mib": 185.51
+    }
+  ],
+  "routing_checks": [
+    "walking access before/after car, bike and road-based transit",
+    "no off-network shortcut when foot network disconnected",
+    "skip nearby vehicle transfer unreachable in travel direction",
+    "oneway F/T/B on living_street and cycleway",
+    "strict mode-aware snapping without unrestricted fallback",
+    "A*/Dijkstra agreement for real presets",
+    "32 mode/algorithm requests + 4 presets + 40 concurrent requests at each RAM limit"
+  ],
+  "display_checks": [
+    "3 equal-width colors",
+    "solid main legs, dashed walking legs",
+    "unmapped legacy connectors use dots",
+    "shared geometry offsets in screen pixels only",
+    "reversed shared edges and corners",
+    "zoom redraw and native browser visual check"
+  ]
+}

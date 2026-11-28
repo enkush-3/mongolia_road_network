@@ -1,4 +1,4 @@
-import type { AlgorithmResult, Coordinate, PathRequest, RoutingResults } from '../types';
+import type { AlgorithmResult, Coordinate, PathRequest, RouteSegment, RoutingResults } from '../types';
 
 const API_BASE = import.meta.env.DEV ? '' : (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 function record(value: unknown): Record<string, unknown> {
@@ -28,6 +28,18 @@ export function normalizeResults(value: unknown, algorithms: PathRequest['algori
             path, distance, time: nonnegative(raw.total_time ?? raw.time) ?? distance / (40 / 3.6),
             executionTimeMs: nonnegative(raw.execution_time_ms), nodeCount: nonnegative(raw.node_count) ?? path.length,
         };
+        if (Array.isArray(raw.segments)) {
+            result.segments = raw.segments.flatMap(value => {
+                const leg = record(value);
+                const modes = ['all', 'walking', 'cycling', 'transit', 'driving', 'connector'];
+                if (!modes.includes(String(leg.mode)) || !Array.isArray(leg.path)) return [];
+                const points = leg.path.map(coordinate).filter((p): p is Coordinate => p !== null);
+                return points.length < 2 ? [] : [{ mode: leg.mode as RouteSegment['mode'], path: points,
+                    distance: nonnegative(leg.distance) ?? 0, time: nonnegative(leg.duration ?? leg.time) ?? 0, mapped: leg.mapped !== false }];
+            });
+        }
+        result.startGap = nonnegative(raw.start_gap_m);
+        result.endGap = nonnegative(raw.end_gap_m);
         results[key] = result;
     }
     return results;
@@ -47,6 +59,7 @@ export async function findPath(request: PathRequest, signal: AbortSignal): Promi
     if (filters.tunnel) params.set('tunnel', 'true');
     const response = await fetch(`${API_BASE}/path?${params}`, { signal });
     if (!response.ok) {
+        if (response.status === 404) throw new Error('Сонгосон замын сүлжээнд холбогдсон маршрут олдсонгүй. Цэг эсвэл шүүлтүүрээ өөрчилнө үү.');
         const error = record(await response.json().catch(() => ({}))).error;
         throw new Error(typeof error === 'string' ? error : `HTTP ${response.status}`);
     }

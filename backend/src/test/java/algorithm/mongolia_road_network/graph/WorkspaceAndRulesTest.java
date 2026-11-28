@@ -55,7 +55,7 @@ class WorkspaceAndRulesTest {
     assertEquals(
         RoadRules.CAR | RoadRules.BIKE,
         RoadRules.modeMask(RoadRules.classId("track")));
-    assertTrue(RoadRules.ignoresOneway(RoadRules.classId("living_street")));
+    assertFalse(RoadRules.ignoresOneway(RoadRules.classId("living_street")));
   }
 
   @Test

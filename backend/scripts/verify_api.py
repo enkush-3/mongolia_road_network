@@ -18,6 +18,8 @@ def main():
     base = args.base_url.rstrip('/')
     start = {'start_lat': 47.921, 'start_lon': 106.918, 'end_lat': 47.925, 'end_lon': 106.930}
     fields = {'path', 'total_distance', 'distance', 'execution_time_ms', 'total_time', 'time', 'node_count'}
+    row_fields = fields | {'segments', 'start_gap_m', 'end_gap_m'}
+    pedestrian = {'start_lat': 47.9188, 'start_lon': 106.9176, 'end_lat': 47.91807, 'end_lon': 106.92598}
     rows = []
 
     def request(params):
@@ -31,17 +33,25 @@ def main():
         return data, round((time.perf_counter() - before) * 1000, 3)
 
     for mode in ['all', 'walk', 'bike', 'transit', 'car', 'walking', 'cycling', 'driving']:
+        endpoints = pedestrian if mode in ['walk', 'walking'] else start
         for algorithm in ['astar', 'dijkstra', 'bfs', 'all']:
-            data, wall = request({**start, 'mode': mode, 'algo': algorithm})
+            data, wall = request({**endpoints, 'mode': mode, 'algo': algorithm})
             keys = ['dijkstra', 'astar', 'bfs'] if algorithm == 'all' else [algorithm]
             assert set(data) == set(keys) | (fields - {'node_count'})
             metrics = {}
             for key in keys:
                 row = data[key]
-                assert set(row) == fields
+                assert set(row) == row_fields
                 assert row['path'] and all(set(p) == {'lat', 'lng'} for p in row['path'])
-                assert abs(row['path'][0]['lat'] - start['start_lat']) <= 1e-6
-                assert abs(row['path'][-1]['lng'] - start['end_lon']) <= 1e-6
+                if mode == 'all':
+                    assert abs(row['path'][0]['lat'] - endpoints['start_lat']) <= 1e-6
+                    assert abs(row['path'][-1]['lng'] - endpoints['end_lon']) <= 1e-6
+                else:
+                    assert row['start_gap_m'] >= 0 and row['end_gap_m'] >= 0
+                    assert all(leg['mapped'] and leg['mode'] != 'connector' for leg in row['segments'])
+                    if mode in ['walk', 'walking']:
+                        assert all(leg['mode'] == 'walking' for leg in row['segments'])
+                assert all(leg['distance'] >= 0 and leg['duration'] >= 0 and len(leg['path']) >= 2 for leg in row['segments'])
                 assert row['total_distance'] == row['distance'] >= 0
                 assert row['total_time'] == row['time'] >= 0
                 assert row['execution_time_ms'] >= 0
@@ -77,7 +87,7 @@ def main():
 
     def concurrent_search(i):
         mode = ['walk', 'bike', 'transit', 'car'][i % 4]
-        data, _ = request({**start, 'algo': 'all', 'mode': mode})
+        data, _ = request({**(pedestrian if mode == 'walk' else start), 'algo': 'all', 'mode': mode})
         assert abs(data['astar']['distance'] - data['dijkstra']['distance']) <= .1
         return mode
 

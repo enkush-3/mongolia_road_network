@@ -47,6 +47,7 @@ public class PathController {
     String[] requested =
         algo.equalsIgnoreCase("all") ? new String[] {"dijkstra", "astar", "bfs"} : algo.split(",");
     Map<String, Object> response = new LinkedHashMap<>(), primary = null;
+    var plan = graphService.prepare(start, end, filter, start_lat, start_lon, end_lat, end_lon);
     // Bounded workspace borrowing also bounds Compare All: no CPU-count-sized thread pool.
     for (String raw : requested) {
       String key = raw.trim();
@@ -54,7 +55,7 @@ public class PathController {
       RouteResult result;
       try {
         result =
-            graphService.route(start, end, key, filter, start_lat, start_lon, end_lat, end_lon);
+            graphService.journey(plan, key);
       } catch (IllegalArgumentException e) {
         if (requested.length == 1)
           return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
@@ -69,6 +70,9 @@ public class PathController {
       row.put("total_time", result.duration());
       row.put("time", result.duration());
       row.put("node_count", result.visitedNodes());
+      row.put("segments", result.segments());
+      row.put("start_gap_m", result.startGap());
+      row.put("end_gap_m", result.endGap());
       response.put(key.toLowerCase(Locale.ROOT), row);
       if (primary == null) primary = row;
     }

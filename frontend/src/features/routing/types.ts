@@ -25,6 +25,16 @@ export interface AlgorithmResult {
     time: number;
     executionTimeMs?: number;
     nodeCount?: number;
+    segments?: RouteSegment[];
+    startGap?: number;
+    endGap?: number;
+}
+export interface RouteSegment {
+    mode: TravelMode | 'connector';
+    path: Coordinate[];
+    distance: number;
+    time: number;
+    mapped: boolean;
 }
 export type RoutingResults = Partial<Record<AlgorithmKey, AlgorithmResult>>;
 export interface RoutePreset {

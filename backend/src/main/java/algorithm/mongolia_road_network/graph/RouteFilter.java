@@ -74,6 +74,7 @@ public final class RouteFilter {
 
   public boolean accepts(CompactRoadGraph g, int edge) {
     int cls = g.edgeClass(edge);
+    if (mode != RoadRules.ALL && (RoadRules.modeMask(cls) & mode) == 0) return false;
     // Also enforce the rule for previously generated datasets with permissive WALK bits.
     if (mode == RoadRules.WALK && !RoadRules.pedestrianClass(cls)) return false;
     if ((g.edgeMode(edge) & mode) == 0 || (classes & (1L << cls)) == 0) return false;
